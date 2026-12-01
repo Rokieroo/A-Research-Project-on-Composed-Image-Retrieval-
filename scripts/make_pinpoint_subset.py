@@ -5,6 +5,7 @@ Usage: python scripts/make_pinpoint_subset.py <path/to/pinpoint_licensed.parquet
 Sampling is stratified by query_category (proportional, seed 42), so the subset
 keeps the benchmark's category mix, including Negation queries.
 """
+
 import json
 import sys
 
@@ -27,9 +28,9 @@ def main(parquet, out="pinpoint_subset_300.json"):
     share = df.query_category.value_counts() / len(df) * N
     quota = share.astype(int)
     quota[(share - quota).sort_values(ascending=False).index[: N - quota.sum()]] += 1
-    sub = pd.concat(
-        df[df.query_category == c].sample(int(k), random_state=SEED) for c, k in quota.items()
-    ).sort_values("query_id")
+    sub = pd.concat(df[df.query_category == c].sample(int(k), random_state=SEED) for c, k in quota.items()).sort_values(
+        "query_id"
+    )
 
     data = {}
     for r in sub.itertuples():

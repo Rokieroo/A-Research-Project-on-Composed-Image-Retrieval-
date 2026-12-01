@@ -1,0 +1,762 @@
+{
+  "total_queries": 36554,
+  "total_images_all_splits": 21551,
+  "split_overview": {
+    "train": {
+      "num_queries": 28225,
+      "pct_of_total": 77.21,
+      "num_split_images": 16939,
+      "unique_references": 16080,
+      "unique_targets": 16353,
+      "unique_img_sets": 3345,
+      "img_set_sizes": {
+        "6": 28225
+      },
+      "queries_with_target_soft": 28225,
+      "pct_with_target_soft": 100.0,
+      "queries_with_extra_soft_pos": 1150,
+      "queries_with_soft_neg": 2205,
+      "extra_soft_1_0_labels": 530,
+      "extra_soft_0_5_labels": 726,
+      "word_count_mean": 11.29,
+      "word_count_median": 11.0,
+      "word_count_p95": 21.0,
+      "word_count_min": 2,
+      "word_count_max": 47
+    },
+    "val": {
+      "num_queries": 4181,
+      "pct_of_total": 11.44,
+      "num_split_images": 2297,
+      "unique_references": 2165,
+      "unique_targets": 2206,
+      "unique_img_sets": 503,
+      "img_set_sizes": {
+        "6": 4181
+      },
+      "queries_with_target_soft": 4181,
+      "pct_with_target_soft": 100.0,
+      "queries_with_extra_soft_pos": 96,
+      "queries_with_soft_neg": 570,
+      "extra_soft_1_0_labels": 40,
+      "extra_soft_0_5_labels": 61,
+      "word_count_mean": 11.01,
+      "word_count_median": 10.0,
+      "word_count_p95": 19.0,
+      "word_count_min": 2,
+      "word_count_max": 47
+    },
+    "test1": {
+      "num_queries": 4148,
+      "pct_of_total": 11.35,
+      "num_split_images": 2315,
+      "unique_references": 2178,
+      "unique_targets": null,
+      "unique_img_sets": 503,
+      "img_set_sizes": {
+        "6": 4148
+      },
+      "queries_with_target_soft": null,
+      "pct_with_target_soft": null,
+      "queries_with_extra_soft_pos": null,
+      "queries_with_soft_neg": null,
+      "extra_soft_1_0_labels": null,
+      "extra_soft_0_5_labels": null,
+      "word_count_mean": 10.7,
+      "word_count_median": 10.0,
+      "word_count_p95": 18.0,
+      "word_count_min": 0,
+      "word_count_max": 53
+    }
+  },
+  "soft_weight_dist": {
+    "train": {
+      "1.0": 28739,
+      "-1.0": 3028,
+      "0.5": 734,
+      "0.2": 61
+    },
+    "val": {
+      "1.0": 4216,
+      "-1.0": 807,
+      "0.5": 62,
+      "0.2": 6
+    },
+    "test1": {}
+  },
+  "taxonomy_summary": {
+    "G1": {
+      "label": "G1: Thuộc tính & Ngoại hình cùng đối tượng",
+      "count_all": 7460,
+      "pct_all": 20.41,
+      "per_split": {
+        "train": {
+          "count": 5366,
+          "pct": 19.01
+        },
+        "val": {
+          "count": 981,
+          "pct": 23.46
+        },
+        "test1": {
+          "count": 1113,
+          "pct": 26.83
+        }
+      },
+      "word_count_mean": 10.53,
+      "word_count_median": 10.0,
+      "ref_dependent_pct": 54.92,
+      "text_only_solvable_pct": 45.08,
+      "example_pairid": 12087,
+      "example_caption": "same breed dog, focus on its head"
+    },
+    "G2": {
+      "label": "G2: Số lượng & Phép đếm",
+      "count_all": 10941,
+      "pct_all": 29.93,
+      "per_split": {
+        "train": {
+          "count": 8775,
+          "pct": 31.09
+        },
+        "val": {
+          "count": 1080,
+          "pct": 25.83
+        },
+        "test1": {
+          "count": 1086,
+          "pct": 26.18
+        }
+      },
+      "word_count_mean": 12.1,
+      "word_count_median": 11.0,
+      "ref_dependent_pct": 68.7,
+      "text_only_solvable_pct": 31.3,
+      "example_pairid": 12060,
+      "example_caption": "show three bottles of soft drink"
+    },
+    "G3": {
+      "label": "G3: Phủ định & Loại bỏ chi tiết",
+      "count_all": 4522,
+      "pct_all": 12.37,
+      "per_split": {
+        "train": {
+          "count": 3627,
+          "pct": 12.85
+        },
+        "val": {
+          "count": 489,
+          "pct": 11.7
+        },
+        "test1": {
+          "count": 406,
+          "pct": 9.79
+        }
+      },
+      "word_count_mean": 12.46,
+      "word_count_median": 12.0,
+      "ref_dependent_pct": 96.15,
+      "text_only_solvable_pct": 3.85,
+      "example_pairid": 12062,
+      "example_caption": "Fewer paper towels per pack"
+    },
+    "G4": {
+      "label": "G4: Thêm đối tượng & Chi tiết mới",
+      "count_all": 4977,
+      "pct_all": 13.62,
+      "per_split": {
+        "train": {
+          "count": 4018,
+          "pct": 14.24
+        },
+        "val": {
+          "count": 541,
+          "pct": 12.94
+        },
+        "test1": {
+          "count": 418,
+          "pct": 10.08
+        }
+      },
+      "word_count_mean": 12.48,
+      "word_count_median": 12.0,
+      "ref_dependent_pct": 76.71,
+      "text_only_solvable_pct": 23.29,
+      "example_pairid": 12114,
+      "example_caption": "Dog with human instead of another dog"
+    },
+    "G5": {
+      "label": "G5: Tư thế, Hành động & Góc nhìn",
+      "count_all": 3154,
+      "pct_all": 8.63,
+      "per_split": {
+        "train": {
+          "count": 2406,
+          "pct": 8.52
+        },
+        "val": {
+          "count": 407,
+          "pct": 9.73
+        },
+        "test1": {
+          "count": 341,
+          "pct": 8.22
+        }
+      },
+      "word_count_mean": 10.45,
+      "word_count_median": 10.0,
+      "ref_dependent_pct": 52.28,
+      "text_only_solvable_pct": 47.72,
+      "example_pairid": 12100,
+      "example_caption": "show the animal standing on dirt"
+    },
+    "G6": {
+      "label": "G6: Bối cảnh, Nền & Bố cục không gian",
+      "count_all": 1920,
+      "pct_all": 5.25,
+      "per_split": {
+        "train": {
+          "count": 1421,
+          "pct": 5.03
+        },
+        "val": {
+          "count": 256,
+          "pct": 6.12
+        },
+        "test1": {
+          "count": 243,
+          "pct": 5.86
+        }
+      },
+      "word_count_mean": 9.4,
+      "word_count_median": 9.0,
+      "ref_dependent_pct": 43.91,
+      "text_only_solvable_pct": 56.09,
+      "example_pairid": 12115,
+      "example_caption": "put the human in background"
+    },
+    "G7": {
+      "label": "G7: Chuyển đổi đối tượng / Mô tả mở",
+      "count_all": 3580,
+      "pct_all": 9.79,
+      "per_split": {
+        "train": {
+          "count": 2612,
+          "pct": 9.25
+        },
+        "val": {
+          "count": 427,
+          "pct": 10.21
+        },
+        "test1": {
+          "count": 541,
+          "pct": 13.04
+        }
+      },
+      "word_count_mean": 8.01,
+      "word_count_median": 7.0,
+      "ref_dependent_pct": 47.09,
+      "text_only_solvable_pct": 52.91,
+      "example_pairid": 12095,
+      "example_caption": "shot from an angle so that the surface is visible"
+    }
+  },
+  "img_set_stats": {
+    "train": {
+      "unique_img_sets": 3345,
+      "ref_in_members_count": 28225,
+      "ref_in_members_pct": 100.0,
+      "target_hard_in_members_count": 28225,
+      "target_hard_in_members_pct": 100.0,
+      "target_soft_subset_of_members_count": 27341,
+      "fanout_min": 1,
+      "fanout_median": 9.0,
+      "fanout_mean": 8.44,
+      "fanout_max": 9,
+      "fanout_distribution": {
+        "1": 9,
+        "2": 11,
+        "3": 22,
+        "4": 31,
+        "5": 52,
+        "6": 111,
+        "7": 192,
+        "8": 519,
+        "9": 2398
+      },
+      "nlvr_distinct_sets_per_img_set": {
+        "1": 2,
+        "2": 7,
+        "3": 50,
+        "4": 218,
+        "5": 905,
+        "6": 2163
+      },
+      "images_in_multiple_img_sets": 2621,
+      "images_in_multiple_img_sets_pct": 15.47,
+      "queries_with_soft_pos_distractor": 937,
+      "queries_with_soft_pos_distractor_pct": 3.32,
+      "random_subset_r1_pct": 20.0,
+      "random_global_r1_pct": 0.0059
+    },
+    "val": {
+      "unique_img_sets": 503,
+      "ref_in_members_count": 4181,
+      "ref_in_members_pct": 100.0,
+      "target_hard_in_members_count": 4181,
+      "target_hard_in_members_pct": 100.0,
+      "target_soft_subset_of_members_count": 3920,
+      "fanout_min": 1,
+      "fanout_median": 9.0,
+      "fanout_mean": 8.31,
+      "fanout_max": 9,
+      "fanout_distribution": {
+        "1": 2,
+        "2": 3,
+        "3": 4,
+        "4": 5,
+        "5": 12,
+        "6": 25,
+        "7": 32,
+        "8": 73,
+        "9": 347
+      },
+      "nlvr_distinct_sets_per_img_set": {
+        "1": 8,
+        "2": 23,
+        "3": 66,
+        "4": 148,
+        "5": 147,
+        "6": 111
+      },
+      "images_in_multiple_img_sets": 549,
+      "images_in_multiple_img_sets_pct": 23.9,
+      "queries_with_soft_pos_distractor": 63,
+      "queries_with_soft_pos_distractor_pct": 1.51,
+      "random_subset_r1_pct": 20.0,
+      "random_global_r1_pct": 0.0436
+    },
+    "test1": {
+      "unique_img_sets": 503,
+      "ref_in_members_count": 4148,
+      "ref_in_members_pct": 100.0,
+      "target_hard_in_members_count": null,
+      "target_hard_in_members_pct": null,
+      "target_soft_subset_of_members_count": null,
+      "fanout_min": 1,
+      "fanout_median": 9.0,
+      "fanout_mean": 8.25,
+      "fanout_max": 9,
+      "fanout_distribution": {
+        "1": 1,
+        "2": 2,
+        "3": 6,
+        "4": 5,
+        "5": 15,
+        "6": 30,
+        "7": 38,
+        "8": 70,
+        "9": 336
+      },
+      "nlvr_distinct_sets_per_img_set": {
+        "1": 5,
+        "2": 23,
+        "3": 72,
+        "4": 146,
+        "5": 174,
+        "6": 83
+      },
+      "images_in_multiple_img_sets": 542,
+      "images_in_multiple_img_sets_pct": 23.41,
+      "queries_with_soft_pos_distractor": null,
+      "queries_with_soft_pos_distractor_pct": null,
+      "random_subset_r1_pct": 20.0,
+      "random_global_r1_pct": 0.0432
+    }
+  },
+  "linguistic_stats": {
+    "overall_ref_dependent_count": 23958,
+    "overall_ref_dependent_pct": 65.54,
+    "overall_text_only_solvable_count": 12596,
+    "overall_text_only_solvable_pct": 34.46,
+    "per_split_ref_dependent_pct": {
+      "train": 66.74,
+      "val": 63.0,
+      "test1": 59.96
+    },
+    "attr_overall": {
+      "Màu sắc": {
+        "count": 13310,
+        "pct": 36.41
+      },
+      "Số lượng / Đếm": {
+        "count": 12784,
+        "pct": 34.97
+      },
+      "Vị trí / Không gian": {
+        "count": 22209,
+        "pct": 60.76
+      },
+      "Hành động / Tư thế": {
+        "count": 7982,
+        "pct": 21.84
+      },
+      "Bối cảnh / Nền": {
+        "count": 14664,
+        "pct": 40.12
+      },
+      "Loài vật / Đối tượng": {
+        "count": 17654,
+        "pct": 48.3
+      },
+      "Phủ định / Loại bỏ": {
+        "count": 4522,
+        "pct": 12.37
+      },
+      "Góc chụp / Cận cảnh": {
+        "count": 3530,
+        "pct": 9.66
+      },
+      "Kích thước / Tỷ lệ": {
+        "count": 3645,
+        "pct": 9.97
+      },
+      "Ánh sáng / Thời tiết": {
+        "count": 2192,
+        "pct": 6.0
+      }
+    },
+    "attr_by_group_pct": {
+      "G1": {
+        "Màu sắc": 84.17,
+        "Số lượng / Đếm": 0.0,
+        "Vị trí / Không gian": 62.63,
+        "Hành động / Tư thế": 13.94,
+        "Bối cảnh / Nền": 41.85,
+        "Loài vật / Đối tượng": 44.65,
+        "Phủ định / Loại bỏ": 0.0,
+        "Góc chụp / Cận cảnh": 7.82,
+        "Kích thước / Tỷ lệ": 13.75,
+        "Ánh sáng / Thời tiết": 9.28
+      },
+      "G2": {
+        "Màu sắc": 32.47,
+        "Số lượng / Đếm": 100.0,
+        "Vị trí / Không gian": 62.94,
+        "Hành động / Tư thế": 26.3,
+        "Bối cảnh / Nền": 37.84,
+        "Loài vật / Đối tượng": 48.81,
+        "Phủ định / Loại bỏ": 0.0,
+        "Góc chụp / Cận cảnh": 8.41,
+        "Kích thước / Tỷ lệ": 10.55,
+        "Ánh sáng / Thời tiết": 5.43
+      },
+      "G3": {
+        "Màu sắc": 28.79,
+        "Số lượng / Đếm": 40.76,
+        "Vị trí / Không gian": 53.38,
+        "Hành động / Tư thế": 19.88,
+        "Bối cảnh / Nền": 43.72,
+        "Loài vật / Đối tượng": 54.05,
+        "Phủ định / Loại bỏ": 100.0,
+        "Góc chụp / Cận cảnh": 7.94,
+        "Kích thước / Tỷ lệ": 8.54,
+        "Ánh sáng / Thời tiết": 5.2
+      },
+      "G4": {
+        "Màu sắc": 43.74,
+        "Số lượng / Đếm": 0.0,
+        "Vị trí / Không gian": 60.12,
+        "Hành động / Tư thế": 23.19,
+        "Bối cảnh / Nền": 45.67,
+        "Loài vật / Đối tượng": 48.99,
+        "Phủ định / Loại bỏ": 0.0,
+        "Góc chụp / Cận cảnh": 13.64,
+        "Kích thước / Tỷ lệ": 12.42,
+        "Ánh sáng / Thời tiết": 6.95
+      },
+      "G5": {
+        "Màu sắc": 0.0,
+        "Số lượng / Đếm": 0.0,
+        "Vị trí / Không gian": 70.7,
+        "Hành động / Tư thế": 63.79,
+        "Bối cảnh / Nền": 39.06,
+        "Loài vật / Đối tượng": 59.35,
+        "Phủ định / Loại bỏ": 0.0,
+        "Góc chụp / Cận cảnh": 16.3,
+        "Kích thước / Tỷ lệ": 4.38,
+        "Ánh sáng / Thời tiết": 3.17
+      },
+      "G6": {
+        "Màu sắc": 0.0,
+        "Số lượng / Đếm": 0.0,
+        "Vị trí / Không gian": 74.9,
+        "Hành động / Tư thế": 0.0,
+        "Bối cảnh / Nền": 100.0,
+        "Loài vật / Đối tượng": 48.39,
+        "Phủ định / Loại bỏ": 0.0,
+        "Góc chụp / Cận cảnh": 8.85,
+        "Kích thước / Tỷ lệ": 7.76,
+        "Ánh sáng / Thời tiết": 9.79
+      },
+      "G7": {
+        "Màu sắc": 0.0,
+        "Số lượng / Đếm": 0.0,
+        "Vị trí / Không gian": 44.05,
+        "Hành động / Tư thế": 0.0,
+        "Bối cảnh / Nền": 0.0,
+        "Loài vật / Đối tượng": 36.31,
+        "Phủ định / Loại bỏ": 0.0,
+        "Góc chụp / Cận cảnh": 8.52,
+        "Kích thước / Tỷ lệ": 4.86,
+        "Ánh sáng / Thời tiết": 1.03
+      }
+    }
+  },
+  "visual_geometry": {
+    "encoder": "OpenCLIP ViT-B-32 (laion2b_s34b_b79k)",
+    "val_queries_measured": 4181,
+    "sim_ref_th_mean": 0.5763,
+    "sim_ref_dist_mean": 0.5707,
+    "sim_ref_dist_max_mean": 0.6692,
+    "delta_vis_mean": 0.0056,
+    "inverted_mean_count": 1980,
+    "inverted_mean_pct": 47.36,
+    "inverted_max_count": 3292,
+    "inverted_max_pct": 78.74,
+    "soft_pos_sim_mean": 0.7689,
+    "soft_neg_sim_mean": 0.3514,
+    "intra_img_set_pairwise_sim_mean": 0.5546,
+    "random_corpus_pairwise_sim_mean": 0.2624,
+    "by_group": {
+      "G1": {
+        "count": 981,
+        "sim_ref_th_mean": 0.572,
+        "sim_ref_dist_mean": 0.5662,
+        "sim_ref_dist_max_mean": 0.6685,
+        "delta_vis_mean": 0.0058,
+        "inverted_mean_pct": 46.99,
+        "inverted_max_pct": 79.0
+      },
+      "G2": {
+        "count": 1080,
+        "sim_ref_th_mean": 0.5881,
+        "sim_ref_dist_mean": 0.5804,
+        "sim_ref_dist_max_mean": 0.6814,
+        "delta_vis_mean": 0.0077,
+        "inverted_mean_pct": 46.57,
+        "inverted_max_pct": 78.89
+      },
+      "G3": {
+        "count": 489,
+        "sim_ref_th_mean": 0.5948,
+        "sim_ref_dist_mean": 0.5846,
+        "sim_ref_dist_max_mean": 0.6736,
+        "delta_vis_mean": 0.0101,
+        "inverted_mean_pct": 46.42,
+        "inverted_max_pct": 77.91
+      },
+      "G4": {
+        "count": 541,
+        "sim_ref_th_mean": 0.5607,
+        "sim_ref_dist_mean": 0.558,
+        "sim_ref_dist_max_mean": 0.6601,
+        "delta_vis_mean": 0.0027,
+        "inverted_mean_pct": 47.69,
+        "inverted_max_pct": 81.33
+      },
+      "G5": {
+        "count": 407,
+        "sim_ref_th_mean": 0.6187,
+        "sim_ref_dist_mean": 0.6007,
+        "sim_ref_dist_max_mean": 0.6838,
+        "delta_vis_mean": 0.018,
+        "inverted_mean_pct": 42.75,
+        "inverted_max_pct": 73.71
+      },
+      "G6": {
+        "count": 256,
+        "sim_ref_th_mean": 0.5539,
+        "sim_ref_dist_mean": 0.5607,
+        "sim_ref_dist_max_mean": 0.6576,
+        "delta_vis_mean": -0.0069,
+        "inverted_mean_pct": 50.78,
+        "inverted_max_pct": 79.3
+      },
+      "G7": {
+        "count": 427,
+        "sim_ref_th_mean": 0.5283,
+        "sim_ref_dist_mean": 0.534,
+        "sim_ref_dist_max_mean": 0.6399,
+        "delta_vis_mean": -0.0057,
+        "inverted_mean_pct": 53.16,
+        "inverted_max_pct": 79.86
+      }
+    }
+  },
+  "corpus_anatomy": {
+    "train": {
+      "total_images": 16939,
+      "unique_ref": 16080,
+      "unique_target_hard": 16353,
+      "dual_role_ref_and_target": 15691,
+      "pure_img_set_distractor_only": 197,
+      "unused_orphan_images": 0
+    },
+    "val": {
+      "total_images": 2297,
+      "unique_ref": 2165,
+      "unique_target_hard": 2206,
+      "dual_role_ref_and_target": 2106,
+      "pure_img_set_distractor_only": 32,
+      "unused_orphan_images": 0
+    },
+    "test1": {
+      "total_images": 2315,
+      "unique_ref": 2178,
+      "unique_target_hard": null,
+      "dual_role_ref_and_target": null,
+      "pure_img_set_distractor_only": 137,
+      "unused_orphan_images": 0
+    }
+  },
+  "hygiene_audit": {
+    "val_images_ok": 2297,
+    "val_images_missing": 0,
+    "val_images_corrupt": 0,
+    "cross_split_image_overlap": {
+      "train_val": 0,
+      "train_test1": 0,
+      "val_test1": 0
+    },
+    "train": {
+      "ref_eq_target_hard": 0,
+      "duplicate_directed_pairs": 0,
+      "duplicate_pair_groups": 0,
+      "reciprocal_pairs": 106,
+      "target_hard_in_target_soft": 27727,
+      "reference_in_target_soft": 506,
+      "target_soft_outside_split": 0,
+      "exact_duplicate_captions": 288,
+      "ultra_short_captions_le3_words": 285
+    },
+    "val": {
+      "ref_eq_target_hard": 0,
+      "duplicate_directed_pairs": 0,
+      "duplicate_pair_groups": 0,
+      "reciprocal_pairs": 45,
+      "target_hard_in_target_soft": 4144,
+      "reference_in_target_soft": 37,
+      "target_soft_outside_split": 0,
+      "exact_duplicate_captions": 24,
+      "ultra_short_captions_le3_words": 37
+    },
+    "test1": {
+      "ref_eq_target_hard": null,
+      "duplicate_directed_pairs": null,
+      "duplicate_pair_groups": null,
+      "reciprocal_pairs": null,
+      "target_hard_in_target_soft": null,
+      "reference_in_target_soft": null,
+      "target_soft_outside_split": null,
+      "exact_duplicate_captions": 14,
+      "ultra_short_captions_le3_words": 47
+    }
+  },
+  "sampling_bias_500_vs_val": {
+    "sub500_n": 500,
+    "full_val_n": 4181,
+    "sub500_unique_img_sets": 79,
+    "full_val_unique_img_sets": 503,
+    "sub500_unique_refs": 321,
+    "full_val_unique_refs": 2165,
+    "chi2_group_dist": 11.755,
+    "chi2_p_val": 0.0677,
+    "groups": {
+      "G1": {
+        "sub500_count": 122,
+        "sub500_pct": 24.4,
+        "full_val_count": 981,
+        "full_val_pct": 23.46,
+        "diff_pp": 0.94,
+        "z_stat": 0.466,
+        "p_val": 0.6409
+      },
+      "G2": {
+        "sub500_count": 107,
+        "sub500_pct": 21.4,
+        "full_val_count": 1080,
+        "full_val_pct": 25.83,
+        "diff_pp": -4.43,
+        "z_stat": -2.152,
+        "p_val": 0.0314
+      },
+      "G3": {
+        "sub500_count": 51,
+        "sub500_pct": 10.2,
+        "full_val_count": 489,
+        "full_val_pct": 11.7,
+        "diff_pp": -1.5,
+        "z_stat": -0.989,
+        "p_val": 0.3224
+      },
+      "G4": {
+        "sub500_count": 83,
+        "sub500_pct": 16.6,
+        "full_val_count": 541,
+        "full_val_pct": 12.94,
+        "diff_pp": 3.66,
+        "z_stat": 2.276,
+        "p_val": 0.0229
+      },
+      "G5": {
+        "sub500_count": 47,
+        "sub500_pct": 9.4,
+        "full_val_count": 407,
+        "full_val_pct": 9.73,
+        "diff_pp": -0.33,
+        "z_stat": -0.239,
+        "p_val": 0.8112
+      },
+      "G6": {
+        "sub500_count": 30,
+        "sub500_pct": 6.0,
+        "full_val_count": 256,
+        "full_val_pct": 6.12,
+        "diff_pp": -0.12,
+        "z_stat": -0.108,
+        "p_val": 0.9136
+      },
+      "G7": {
+        "sub500_count": 60,
+        "sub500_pct": 12.0,
+        "full_val_count": 427,
+        "full_val_pct": 10.21,
+        "diff_pp": 1.79,
+        "z_stat": 1.237,
+        "p_val": 0.2161
+      }
+    },
+    "ref_dependent": {
+      "sub500_pct": 57.8,
+      "full_val_pct": 63.0,
+      "p_val": 0.0233
+    },
+    "has_target_soft": {
+      "sub500_pct": 100.0,
+      "full_val_pct": 100.0,
+      "p_val": 1.0
+    }
+  },
+  "contact_sheet_examples": {
+    "G1": 12087,
+    "G2": 12060,
+    "G3": 12062,
+    "G4": 12114,
+    "G5": 12100,
+    "G6": 12115,
+    "G7": 12095,
+    "edge_soft_pos_distractor": 12136,
+    "edge_visual_inversion": 14594
+  }
+}

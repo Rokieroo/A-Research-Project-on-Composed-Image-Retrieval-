@@ -1,0 +1,456 @@
+{
+  "overview": {
+    "val_queries": 220,
+    "test_queries": 800,
+    "total_queries": 1020,
+    "coco_corpus_images": 123403,
+    "val_total_gt_instances": 916,
+    "val_unique_gt_images": 909,
+    "val_gt_mean": 4.1636,
+    "val_gt_std": 2.8269,
+    "val_gt_min": 1,
+    "val_gt_q1": 2.0,
+    "val_gt_median": 3.0,
+    "val_gt_q3": 6.0,
+    "val_gt_p90": 8.0,
+    "val_gt_max": 14,
+    "val_gt_mode": 3,
+    "val_gt_hist": {
+      "1": 29,
+      "2": 45,
+      "3": 46,
+      "4": 28,
+      "5": 15,
+      "6": 11,
+      "7": 11,
+      "8": 15,
+      "9": 7,
+      "10": 4,
+      "11": 4,
+      "12": 4,
+      "14": 1
+    },
+    "val_unique_ref": 220,
+    "test_unique_ref": 798,
+    "total_unique_ref": 1017,
+    "val_test_ref_overlap": 1,
+    "val_unique_shared_concept": 214,
+    "test_unique_shared_concept": 728,
+    "total_unique_shared_concept": 913,
+    "val_test_shared_concept_overlap": 29,
+    "top_shared_concepts": [
+      [
+        "a teddy bear",
+        7
+      ],
+      [
+        "a white toilet",
+        6
+      ],
+      [
+        "a living room with a sofa",
+        5
+      ],
+      [
+        "a kitchen",
+        5
+      ],
+      [
+        "a bear",
+        5
+      ],
+      [
+        "a yellow school bus",
+        4
+      ],
+      [
+        "a fire hydrant",
+        4
+      ],
+      [
+        "a clock tower",
+        4
+      ],
+      [
+        "a stop sign",
+        4
+      ],
+      [
+        "a cat",
+        4
+      ],
+      [
+        "a woman holding an umbrella",
+        3
+      ],
+      [
+        "a red fire hydrant",
+        3
+      ],
+      [
+        "a flock of sheep",
+        3
+      ],
+      [
+        "a fridge",
+        3
+      ],
+      [
+        "a fire hydrant in the foreground",
+        3
+      ]
+    ]
+  },
+  "embedding_sanity": {
+    "model": "Qdrant/clip-ViT-B-32-vision (ONNX, 512-D L2-normalized)",
+    "num_embedded": 1621,
+    "self_similarity_mean": 1.0,
+    "random_distractor_pair_cos_mean": 0.484,
+    "val_ref_target_cos_mean": 0.73
+  },
+  "taxonomy": {
+    "group_stats": {
+      "G1": {
+        "name": "Attribute / Color / Material / State",
+        "val_count": 19,
+        "val_pct": 8.64,
+        "test_count": 83,
+        "test_pct": 10.38,
+        "total_count": 102,
+        "total_pct": 10.0,
+        "val_avg_gt": 4.737,
+        "val_median_gt": 3.0,
+        "avg_word_count_all": 8.09,
+        "val_gt_cohesion_mean": 0.806,
+        "val_cos_ref_target_mean": 0.7424,
+        "val_cos_ref_gt_mean": 0.7237,
+        "val_cos_ref_gt_max_mean": 0.7684,
+        "val_cos_ref_ext_mean": 0.7207,
+        "val_cos_target_ext_mean": 0.8106,
+        "val_cos_ref_dist_mean": 0.4758,
+        "val_cos_ref_dist_max_mean": 0.7549,
+        "example_val": {
+          "id": 2,
+          "sc": "hairdressing comb and scissors",
+          "rc": "are being used by a person",
+          "num_gt": 5
+        }
+      },
+      "G2": {
+        "name": "Action / Pose / Viewpoint / Cardinality",
+        "val_count": 38,
+        "val_pct": 17.27,
+        "test_count": 90,
+        "test_pct": 11.25,
+        "total_count": 128,
+        "total_pct": 12.55,
+        "val_avg_gt": 4.132,
+        "val_median_gt": 3.0,
+        "avg_word_count_all": 9.82,
+        "val_gt_cohesion_mean": 0.7641,
+        "val_cos_ref_target_mean": 0.735,
+        "val_cos_ref_gt_mean": 0.7235,
+        "val_cos_ref_gt_max_mean": 0.7727,
+        "val_cos_ref_ext_mean": 0.7202,
+        "val_cos_target_ext_mean": 0.7624,
+        "val_cos_ref_dist_mean": 0.4688,
+        "val_cos_ref_dist_max_mean": 0.75,
+        "example_val": {
+          "id": 4,
+          "sc": "a small boat tied up",
+          "rc": "is shot from the front and the image is in greyscale",
+          "num_gt": 2
+        }
+      },
+      "G3": {
+        "name": "Background / Context / Location / Spatial",
+        "val_count": 36,
+        "val_pct": 16.36,
+        "test_count": 152,
+        "test_pct": 19.0,
+        "total_count": 188,
+        "total_pct": 18.43,
+        "val_avg_gt": 3.667,
+        "val_median_gt": 3.0,
+        "avg_word_count_all": 10.76,
+        "val_gt_cohesion_mean": 0.7615,
+        "val_cos_ref_target_mean": 0.7249,
+        "val_cos_ref_gt_mean": 0.7107,
+        "val_cos_ref_gt_max_mean": 0.7491,
+        "val_cos_ref_ext_mean": 0.7049,
+        "val_cos_target_ext_mean": 0.771,
+        "val_cos_ref_dist_mean": 0.466,
+        "val_cos_ref_dist_max_mean": 0.7332,
+        "example_val": {
+          "id": 14,
+          "sc": "a person riding a racing motorbike seen from the front",
+          "rc": "is on a track and has the front wheel in the air",
+          "num_gt": 3
+        }
+      },
+      "G4": {
+        "name": "Addition (Add Accompanying Element)",
+        "val_count": 68,
+        "val_pct": 30.91,
+        "test_count": 230,
+        "test_pct": 28.75,
+        "total_count": 298,
+        "total_pct": 29.22,
+        "val_avg_gt": 4.147,
+        "val_median_gt": 4.0,
+        "avg_word_count_all": 10.36,
+        "val_gt_cohesion_mean": 0.7532,
+        "val_cos_ref_target_mean": 0.7299,
+        "val_cos_ref_gt_mean": 0.7171,
+        "val_cos_ref_gt_max_mean": 0.7579,
+        "val_cos_ref_ext_mean": 0.7096,
+        "val_cos_target_ext_mean": 0.7559,
+        "val_cos_ref_dist_mean": 0.473,
+        "val_cos_ref_dist_max_mean": 0.7496,
+        "example_val": {
+          "id": 0,
+          "sc": "a girl with a traditional Chinese umbrella",
+          "rc": "shows two people and has a more colorful background",
+          "num_gt": 3
+        }
+      },
+      "G5": {
+        "name": "Negation / Removal",
+        "val_count": 28,
+        "val_pct": 12.73,
+        "test_count": 126,
+        "test_pct": 15.75,
+        "total_count": 154,
+        "total_pct": 15.1,
+        "val_avg_gt": 4.393,
+        "val_median_gt": 3.0,
+        "avg_word_count_all": 11.95,
+        "val_gt_cohesion_mean": 0.7543,
+        "val_cos_ref_target_mean": 0.7242,
+        "val_cos_ref_gt_mean": 0.7101,
+        "val_cos_ref_gt_max_mean": 0.7557,
+        "val_cos_ref_ext_mean": 0.6964,
+        "val_cos_target_ext_mean": 0.7581,
+        "val_cos_ref_dist_mean": 0.4819,
+        "val_cos_ref_dist_max_mean": 0.7324,
+        "example_val": {
+          "id": 5,
+          "sc": "a man with a white shirt and a red tie",
+          "rc": "has only one person wearing the same outfit, the photo is zoomed in",
+          "num_gt": 6
+        }
+      },
+      "G6": {
+        "name": "Subject / Entity / Breed / Type Swap",
+        "val_count": 31,
+        "val_pct": 14.09,
+        "test_count": 119,
+        "test_pct": 14.88,
+        "total_count": 150,
+        "total_pct": 14.71,
+        "val_avg_gt": 4.258,
+        "val_median_gt": 3.0,
+        "avg_word_count_all": 11.19,
+        "val_gt_cohesion_mean": 0.7591,
+        "val_cos_ref_target_mean": 0.7277,
+        "val_cos_ref_gt_mean": 0.7023,
+        "val_cos_ref_gt_max_mean": 0.7473,
+        "val_cos_ref_ext_mean": 0.6864,
+        "val_cos_target_ext_mean": 0.7579,
+        "val_cos_ref_dist_mean": 0.4751,
+        "val_cos_ref_dist_max_mean": 0.7553,
+        "example_val": {
+          "id": 1,
+          "sc": "a dog with a hat",
+          "rc": "has a dog of a different breed and shows a jolly roger",
+          "num_gt": 3
+        }
+      }
+    },
+    "val_vs_test_chi2": 7.5515,
+    "val_vs_test_chi2_p": 0.1827,
+    "multi_label_tag_counts_all": {
+      "G1": 392,
+      "G2": 464,
+      "G3": 465,
+      "G4": 425,
+      "G5": 167,
+      "G6": 150
+    },
+    "supercategory_val": {
+      "person": 61,
+      "animal": 23,
+      "other": 29,
+      "indoor": 24,
+      "vehicle": 14,
+      "accessory": 10,
+      "electronic": 11,
+      "food": 13,
+      "kitchen": 9,
+      "appliance": 4,
+      "outdoor": 16,
+      "furniture": 5,
+      "sports": 1
+    },
+    "supercategory_test": {
+      "person": 243,
+      "furniture": 25,
+      "accessory": 23,
+      "other": 85,
+      "appliance": 22,
+      "indoor": 81,
+      "kitchen": 13,
+      "vehicle": 55,
+      "food": 56,
+      "outdoor": 39,
+      "electronic": 48,
+      "animal": 93,
+      "sports": 17
+    },
+    "supercategory_all": {
+      "person": 304,
+      "animal": 116,
+      "other": 114,
+      "indoor": 105,
+      "vehicle": 69,
+      "accessory": 33,
+      "electronic": 59,
+      "food": 69,
+      "kitchen": 22,
+      "appliance": 26,
+      "outdoor": 55,
+      "furniture": 30,
+      "sports": 18
+    }
+  },
+  "multi_gt_anatomy": {
+    "num_queries_with_ge2_gt": 191,
+    "num_queries_single_gt": 29,
+    "gt_cohesion_mean": 0.7618,
+    "gt_cohesion_median": 0.7637,
+    "spearman_num_gt_vs_cohesion_rho": -0.1015,
+    "spearman_num_gt_vs_cohesion_p": 0.1623,
+    "cos_ref_target_ge2_mean": 0.7305,
+    "cos_ref_ext_gt_mean": 0.7069,
+    "cos_target_ext_gt_mean": 0.7644,
+    "wilcoxon_ref_target_vs_ref_ext_stat": 5140.0,
+    "wilcoxon_ref_target_vs_ref_ext_p": 1.3991188110176456e-07
+  },
+  "linguistic": {
+    "val_word_mean": 10.3,
+    "val_word_median": 10.0,
+    "test_word_mean": 10.56,
+    "test_word_median": 10.0,
+    "all_word_mean": 10.5,
+    "all_word_std": 3.62,
+    "all_word_min": 3,
+    "all_word_max": 27,
+    "val_vs_test_wc_mannwhitney_p": 0.4705,
+    "starts_vp_pct_all": 99.12,
+    "has_conj_pct_all": 75.39,
+    "has_neg_pct_all": 16.37,
+    "has_card_pct_all": 15.1,
+    "has_comp_pct_all": 42.25,
+    "has_view_pct_all": 23.53,
+    "has_spatial_pct_all": 45.59,
+    "sc_leakage_val_count": 36,
+    "sc_leakage_val_pct": 16.36,
+    "sc_leakage_test_count": 163,
+    "sc_leakage_test_pct": 20.38,
+    "official_val_semantic_aspects": {
+      "addition": {
+        "count": 80,
+        "pct": 36.36
+      },
+      "cardinality": {
+        "count": 37,
+        "pct": 16.82
+      },
+      "comparative_statement": {
+        "count": 50,
+        "pct": 22.73
+      },
+      "compare_change": {
+        "count": 86,
+        "pct": 39.09
+      },
+      "direct_addressing": {
+        "count": 119,
+        "pct": 54.09
+      },
+      "negation": {
+        "count": 21,
+        "pct": 9.55
+      },
+      "spatial_relations_background": {
+        "count": 100,
+        "pct": 45.45
+      },
+      "statement_with_conjunction": {
+        "count": 164,
+        "pct": 74.55
+      },
+      "viewpoint": {
+        "count": 54,
+        "pct": 24.55
+      }
+    }
+  },
+  "visual_geometry": {
+    "cos_ref_target_mean": 0.73,
+    "cos_ref_target_median": 0.7356,
+    "cos_ref_gt_mean": 0.7148,
+    "cos_ref_gt_max_mean": 0.7582,
+    "cos_ref_dist_mean": 0.4728,
+    "cos_ref_dist_max_mean": 0.7461,
+    "ref_target_gt_085": 5,
+    "ref_target_gt_090": 1,
+    "ref_target_gt_092": 0,
+    "ref_any_gt_gt_085": 18,
+    "ref_any_gt_gt_090": 2,
+    "ref_any_gt_gt_092": 0,
+    "ref_max_gt_exceeds_ref_max_dist_pct": 57.27
+  },
+  "corpus_123k_and_hygiene": {
+    "total_coco_images": 123403,
+    "pure_distractors": 121500,
+    "pure_distractors_pct": 98.46,
+    "used_in_circo_total": 1903,
+    "val_ref_only": 211,
+    "test_ref_only": 782,
+    "val_gt_only": 886,
+    "dual_val_ref_and_val_gt": 8,
+    "dual_test_ref_and_val_gt": 15,
+    "dual_val_ref_and_test_ref": 1,
+    "coco_width_mean": 577.4,
+    "coco_height_mean": 484.0,
+    "coco_aspect_ratio_median": 1.333,
+    "coco_licenses": {
+      "1": 34217,
+      "2": 17163,
+      "3": 33442,
+      "4": 20648,
+      "5": 11319,
+      "6": 6140,
+      "7": 474
+    },
+    "hygiene_counts": {
+      "ref_in_gt": 0,
+      "target_not_in_gt": 0,
+      "target_not_first_gt": 0,
+      "dup_in_gt": 0,
+      "dup_captions_val": 0,
+      "dup_captions_test": 4,
+      "dup_captions_cross_split": 2,
+      "dup_ref_caption_pairs": 1,
+      "cross_split_ref_overlap": 1,
+      "sc_leakage_total": 199,
+      "missing_in_coco_info": 0,
+      "near_dup_ref_target_gt92": 0,
+      "near_dup_ref_any_gt_gt92": 0,
+      "downloaded_errors": 0,
+      "downloaded_dim_mismatch": 0,
+      "downloaded_grayscale_L": 3
+    }
+  }
+}

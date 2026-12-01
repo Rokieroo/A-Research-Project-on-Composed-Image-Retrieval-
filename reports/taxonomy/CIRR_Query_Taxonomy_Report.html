@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Báo cáo Phân tích Chuyên sâu Bộ dữ liệu CIRR</title>
+<style>
+:root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#2563eb; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; display:flex; align-items:flex-start; }
+nav { width:290px; position:sticky; top:0; height:100vh; overflow-y:auto; background:#fff; border-right:1px solid var(--border); padding:24px 18px; flex-shrink:0; }
+nav h4 { margin:0 0 12px; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+nav a { display:block; text-decoration:none; color:#334155; padding:6px 8px; border-radius:6px; font-size:13.5px; margin-bottom:2px; }
+nav a:hover { background:#eff6ff; color:var(--accent); }
+nav a.toc-l3 { padding-left:20px; font-size:12.5px; color:var(--muted); }
+main { flex:1; min-width:0; max-width:1120px; margin:28px auto; background:var(--card); padding:40px 48px; border-radius:12px; box-shadow:0 1px 4px rgba(15,23,42,.06); }
+h1 { font-size:26px; line-height:1.3; margin-top:0; color:#0f172a; }
+h2 { font-size:20px; margin-top:34px; padding-bottom:6px; border-bottom:2px solid #e2e8f0; color:#1e293b; }
+h3 { font-size:16.5px; margin-top:24px; color:#1e293b; }
+blockquote { margin:16px 0; padding:12px 18px; background:#eff6ff; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#1e3a8a; }
+code { background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:90%; color:#0f172a; }
+.math { font-family:'Cambria Math','Times New Roman',serif; font-size:105%; white-space:nowrap; }
+figure { margin:24px 0; text-align:center; background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; }
+figure img { max-width:100%; height:auto; border-radius:6px; }
+figcaption { margin-top:8px; font-size:13px; color:var(--muted); font-style:italic; }
+.table-wrap { overflow-x:auto; margin:18px 0; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { border:1px solid var(--border); padding:9px 12px; text-align:left; }
+th { background:#f1f5f9; font-weight:700; color:#0f172a; }
+tr:nth-child(even) td { background:#f8fafc; }
+ul, ol { padding-left:22px; }
+li { margin:6px 0; }
+hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
+@media (max-width:960px) { nav { display:none; } main { margin:10px; padding:20px; } }
+</style>
+</head>
+<body>
+<nav>
+<h4>Mục lục Báo cáo</h4>
+<a class="toc-l2" href="#sec-1">Tóm tắt Cấu trúc (Structured Abstract)</a>
+<a class="toc-l2" href="#sec-2">1. Giới thiệu &amp; Câu hỏi Nghiên cứu (Scoping &amp; FINER RQs)</a>
+<a class="toc-l2" href="#sec-3">2. Phương pháp Kiểm toán &amp; Nguồn Dữ liệu</a>
+<a class="toc-l2" href="#sec-4">3. Tổng quan Phân tách Split &amp; Đối chiếu với Bài báo Gốc</a>
+<a class="toc-l2" href="#sec-5">4. Hệ thống Phân loại Định tính Phép biến đổi Thị giác (G1–G7)</a>
+<a class="toc-l2" href="#sec-6">5. Giải phẫu Cấu trúc img_set (Tập con 6 Ảnh)</a>
+<a class="toc-l2" href="#sec-7">6. Cấu trúc Ngôn ngữ, "Text-Only Solvability" &amp; 10 Chiều Thuộc tính</a>
+<a class="toc-l2" href="#sec-8">7. Hình học Không gian Thị giác (OpenCLIP ViT-B-32, Split val)</a>
+<a class="toc-l2" href="#sec-9">8. Giải phẫu Corpus, Kiểm toán Vệ sinh Dữ liệu &amp; Độ lệch Lấy mẫu</a>
+<a class="toc-l3" href="#sec-10">8.1. Giải phẫu Corpus &amp; Kiểm toán Vệ sinh Dữ liệu</a>
+<a class="toc-l3" href="#sec-11">8.2. Kiểm định Độ lệch Lấy mẫu của Tập con 500 Truy vấn Đầu (val[:500])</a>
+<a class="toc-l2" href="#sec-12">9. Thảo luận Đối chiếu: CIRR (ICCV 2021) vs. PinPoint (CVPR 2026) &amp; Giới hạn</a>
+<a class="toc-l2" href="#sec-13">10. Tài liệu Tham khảo (APA 7.0)</a>
+</nav>
+<main>
+<h1>Báo cáo Phân tích Chuyên sâu &amp; Kiểm toán Chất lượng Dữ liệu Bộ Benchmark CIRR (ICCV 2021)</h1>
+<blockquote>
+<p><strong>Phạm vi báo cáo:</strong> Tập trung <strong>100% vào bản chất nội tại của bộ dữ liệu CIRR</strong> (Liu et al., 2021) thông qua kiểm toán trực tiếp toàn bộ <strong>36.554 truy vấn</strong> và <strong>21.551 ảnh</strong> trên 3 split (<code>train</code>, <code>val</code>, <code>test1</code>) từ nhánh chính thức <code>cirr_dataset</code>, kết hợp kiểm tra toàn vẹn <strong>2.297 ảnh <code>val</code></strong> và đo hình học không gian thị giác bằng <code>OpenCLIP ViT-B-32</code>. Báo cáo đồng thời đối chiếu cấu trúc nội tại của CIRR với bộ dữ liệu <strong>PinPoint</strong> (Mahadev et al., 2026) dựa trên số liệu đã kiểm toán trong <a href="./PinPoint_Query_Taxonomy_Report.md">PinPoint_Query_Taxonomy_Report.md</a>. <em>(Báo cáo này không đánh giá, so sánh hay xếp hạng hiệu năng các mô hình truy xuất hay reranker.)</em></p>
+</blockquote>
+<hr />
+<h2 id="sec-1">Tóm tắt Cấu trúc (Structured Abstract)</h2>
+<ul>
+<li><strong>Bối cảnh:</strong> CIRR (<em>Composed Image Retrieval on Real-life Images</em>; Liu et al., 2021) là một trong những bộ chuẩn phổ biến nhất cho bài toán truy xuất ảnh kết hợp từ ảnh thật. Tuy nhiên, việc đánh giá các phương pháp trên CIRR thường chỉ dựa vào điểm tổng hợp mà ít có kiểm toán định lượng về cấu trúc phân loại câu lệnh, độ phụ thuộc ảnh gốc và các bất thường vệ sinh dữ liệu.</li>
+<li><strong>Mục tiêu:</strong> Nghiên cứu này thực hiện kiểm toán toàn diện 6 tệp annotation chính thức (<code>cap.rc2.*.json</code>, <code>split.rc2.*.json</code>), kiểm tra độ đồng nhất của tập con 6 ảnh (<code>img_set</code>), đo hình học thị giác trên tập <code>val</code> và kiểm định độ lệch lấy mẫu khi cắt ngưỡng 500 truy vấn đầu.</li>
+<li><strong>Phương pháp:</strong> Sử dụng quy trình kiểm toán 6 pha trên Python (<code>analyze_cirr_dataset.py</code>), phân loại toàn bộ 36.554 câu lệnh vào 7 nhóm biến đổi thị giác (<code>G1–G7</code>), trích xuất vector <code>OpenCLIP ViT-B-32</code> (<code>laion2b_s34b_b79k</code>) cho 2.297 ảnh <code>val</code>, và kiểm định thống kê Chi-square cùng Z-test hai tỷ lệ.</li>
+<li><strong>Phát hiện chính:</strong> (1) Số ảnh thực tế trên 3 split là <strong>21.551</strong> (chênh 1 ảnh so với con số <code>21.552</code> trong bài báo gốc) và tỷ lệ chia thực tế là <strong>77,21% / 11,44% / 11,35%</strong>. (2) Chỉ <strong>65,54%</strong> câu lệnh chứa dấu hiệu phụ thuộc rõ vào ảnh tham chiếu, trong khi <strong>34,46%</strong> có cấu trúc tự đủ nghĩa (<em>text-only solvable</em>). (3) Trong không gian thị giác <code>ViT-B-32</code>, độ tương đồng trung bình giữa ảnh tham chiếu và ảnh đích (<code>0,5763</code>) chỉ cao hơn trung bình 4 ảnh nhiễu trong <code>img_set</code> (<code>0,5707</code>) đúng <strong>+0,0056</strong>, khiến <strong>47,36%</strong> truy vấn bị nhiễu trung bình vượt mặt và <strong>78,74%</strong> bị ít nhất 1 ảnh nhiễu vượt mặt. (4) Tập con 500 truy vấn đầu của <code>val</code> chỉ phủ <strong>79/503</strong> <code>img_set</code> và lệch có ý nghĩa thống kê ở nhóm Đếm <code>G2</code> (<code>-4,43</code> điểm %, <code>p = 0,0314</code>) và Thêm đối tượng <code>G4</code> (<code>+3,66</code> điểm %, <code>p = 0,0229</code>).</li>
+<li><strong>Hàm ý:</strong> Cần kết hợp kiểm định trên toàn bộ split <code>val</code> thay vì tập con đầu, đồng thời chú ý đến tỷ lệ nhiễu đồng thuận (<code>soft ≥ 0,5</code> trong distractor) và tỷ lệ câu lệnh giải được chỉ bằng văn bản khi thiết kế benchmark kế cận như PinPoint.</li>
+</ul>
+<hr />
+<h2 id="sec-2">1. Giới thiệu &amp; Câu hỏi Nghiên cứu (Scoping &amp; FINER RQs)</h2>
+<p>Bài toán Truy xuất Ảnh Kết hợp (<em>Composed Image Retrieval</em>, CIR) yêu cầu hệ thống tìm ảnh đích dựa trên một ảnh tham chiếu (<code>reference</code>) và một câu lệnh văn bản mô tả sự thay đổi (<code>caption</code>). Ra đời năm 2021 từ nguồn ảnh ghép cặp của NLVR2 (Suhr et al., 2019), CIRR khắc phục hạn chế miền hẹp của các bộ dữ liệu thời trang trước đó bằng ảnh đời thực đa dạng và cơ chế đánh giá trên tập con 6 ảnh (<code>img_set</code>).</p>
+<p>Để tránh phân tích dàn trải, kiểm toán này được định hình theo 4 câu hỏi nghiên cứu (RQ) đạt chuẩn FINER (<em>Feasible, Interesting, Novel, Ethical, Relevant</em>):</p>
+<ul>
+<li><strong>RQ1 (Đối chiếu công bố):</strong> Số liệu thực đo từ 6 tệp <code>rc2</code> chính thức của CIRR có khớp hoàn toàn với các thông số công bố trong bài báo ICCV 2021 (36.554 truy vấn, 21.552 ảnh, tỷ lệ 80/10/10) hay không?</li>
+<li><strong>RQ2 (Phân loại &amp; Ngôn ngữ):</strong> 36.554 truy vấn của CIRR phân bố ra sao theo bản chất phép biến đổi thị giác (<code>G1–G7</code>), và tỷ lệ câu lệnh thực sự phụ thuộc vào ảnh tham chiếu so với câu lệnh tự đủ nghĩa là bao nhiêu?</li>
+<li><strong>RQ3 (Cấu trúc <code>img_set</code> &amp; Hình học Thị giác):</strong> Cơ chế tập con 6 ảnh tạo ra mức độ đồng nhất thị giác nội bộ (<code>intra-img_set</code>) lớn tới mức nào so với toàn corpus, và tỷ lệ nghịch đảo khoảng cách thị giác ($\Delta_{\text{vis}} &lt; 0$) xảy ra ở những nhóm nào?</li>
+<li><strong>RQ4 (Vệ sinh Dữ liệu &amp; Độ lệch Lấy mẫu):</strong> Có tồn tại các bất thường như ảnh hỏng, trùng lặp cặp, rò rỉ nhãn <code>reference</code>/<code>target_hard</code> vào <code>target_soft</code>, hay độ lệch lấy mẫu khi chỉ khảo sát 500 truy vấn đầu của split <code>val</code> không?</li>
+</ul>
+<hr />
+<h2 id="sec-3">2. Phương pháp Kiểm toán &amp; Nguồn Dữ liệu</h2>
+<p>Toàn bộ kết quả trong báo cáo được tính trực tiếp từ dữ liệu gốc bằng bộ script tái lập trong thư mục dự án (<code>./</code>):</p>
+<ol>
+<li><strong>Nguồn dữ liệu:</strong> Tải trực tiếp 6 tệp JSON chính thức từ nhánh <code>cirr_dataset</code> (commit <code>2276fba2d2c53862c8ae79ea18e1f1ae03719f56</code>) của kho lưu trữ <code>Cuberick-Orion/CIRR</code>: <code>cap.rc2.{train,val,test1}.json</code> và <code>split.rc2.{train,val,test1}.json</code>. Toàn bộ <strong>2.297 ảnh</strong> của split <code>val</code> được trích xuất và kiểm tra toàn vẹn từng tệp PNG từ <code>royokong/cirr_imgs</code>.</li>
+<li><strong>Bộ phân loại định tính (<code>G1–G7</code>):</strong> Toàn bộ 36.554 câu lệnh được phân loại đơn trị theo thứ tự ưu tiên từ vựng và cú pháp bằng <a href="./analyze_cirr_dataset.py">analyze_cirr_dataset.py</a>, tách biệt 7 nhóm biến đổi thị giác không chồng lấn. Toàn bộ bảng kết quả lưu tại <a href="./cirr_queries_classified.csv">cirr_queries_classified.csv</a>.</li>
+<li><strong>Đo hình học không gian thị giác:</strong> Trích xuất vector chuẩn hóa L2 (512 chiều) bằng <code>OpenCLIP ViT-B-32</code> (<code>laion2b_s34b_b79k</code>) cho toàn bộ 2.297 ảnh <code>val</code> và tính các đại lượng cosine trên 4.181 truy vấn <code>val</code>.</li>
+<li><strong>Kiểm định thống kê:</strong> Áp dụng kiểm định Chi-square ($\chi^2$) cho phân phối 7 nhóm <code>G1–G7</code> và kiểm định Z hai tỷ lệ (<em>two-proportion z-test</em>) khi so sánh 500 truy vấn đầu với toàn bộ 4.181 truy vấn <code>val</code>. Mọi số liệu gốc được lưu tại <a href="./cirr_dataset_stats.json">cirr_dataset_stats.json</a> để đảm bảo không có số liệu hardcode.</li>
+</ol>
+<hr />
+<h2 id="sec-4">3. Tổng quan Phân tách Split &amp; Đối chiếu với Bài báo Gốc</h2>
+<p>Khi kiểm toán trực tiếp 6 tệp <code>rc2</code>, cấu trúc phân tách của CIRR cho thấy một số sai khác nhỏ nhưng đáng chú ý so với số liệu làm tròn trong bài báo gốc (Liu et al., 2021):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Chỉ số thống kê</th>
+<th style="text-align: center;">Bài báo CIRR (ICCV 2021)</th>
+<th style="text-align: center;">Thực đo <code>train</code></th>
+<th style="text-align: center;">Thực đo <code>val</code></th>
+<th style="text-align: center;">Thực đo <code>test1</code></th>
+<th style="text-align: center;">Tổng thực đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Số lượng truy vấn (<code>triplets</code>)</td>
+<td style="text-align: center;">36.554</td>
+<td style="text-align: center;"><strong>28.225</strong> (77,21%)</td>
+<td style="text-align: center;"><strong>4.181</strong> (11,44%)</td>
+<td style="text-align: center;"><strong>4.148</strong> (11,35%)</td>
+<td style="text-align: center;"><strong>36.554</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Số ảnh duy nhất (<code>split.rc2</code>)</td>
+<td style="text-align: center;">21.552</td>
+<td style="text-align: center;"><strong>16.939</strong></td>
+<td style="text-align: center;"><strong>2.297</strong></td>
+<td style="text-align: center;"><strong>2.315</strong></td>
+<td style="text-align: center;"><strong>21.551</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Số ảnh <code>reference</code> duy nhất</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">16.080</td>
+<td style="text-align: center;">2.165</td>
+<td style="text-align: center;">2.178</td>
+<td style="text-align: center;">20.423</td>
+</tr>
+<tr>
+<td style="text-align: left;">Số ảnh <code>target_hard</code> duy nhất</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">16.353</td>
+<td style="text-align: center;">2.206</td>
+<td style="text-align: center;"><em>Ẩn nhãn</em></td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Số nhóm <code>img_set</code> duy nhất</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">3.345</td>
+<td style="text-align: center;">503</td>
+<td style="text-align: center;">503</td>
+<td style="text-align: center;">4.351</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kích thước <code>img_set</code> = 6 ảnh</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;"><strong>100,0%</strong> (28.225)</td>
+<td style="text-align: center;"><strong>100,0%</strong> (4.181)</td>
+<td style="text-align: center;"><strong>100,0%</strong> (4.148)</td>
+<td style="text-align: center;"><strong>100,0%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tỷ lệ có trường <code>target_soft</code></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>100,0%</strong> (28.225)</td>
+<td style="text-align: center;"><strong>100,0%</strong> (4.181)</td>
+<td style="text-align: center;"><em>Ẩn nhãn</em></td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Độ dài câu lệnh (TB / Trung vị / P95)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">11,29 / 11,0 / 21,0</td>
+<td style="text-align: center;">11,01 / 10,0 / 19,0</td>
+<td style="text-align: center;">10,70 / 10,0 / 18,0</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hai điểm cần lưu ý từ bảng đối chiếu trên:
+- <strong>Sai khác số ảnh và tỷ lệ chia:</strong> Tổng số ảnh thực tế trong 3 tệp <code>split.rc2.*.json</code> là <strong>21.551 ảnh</strong>, ít hơn 1 ảnh so với con số <code>21.552</code> trong bài báo gốc. Tỷ lệ chia truy vấn thực tế là <strong>77,21% / 11,44% / 11,35%</strong>, lệch nhẹ so với mức xấp xỉ 80% / 10% / 10% thường được trích dẫn.
+- <strong>Phân bố trọng số <code>target_soft</code>:</strong> Trên <code>train</code> và <code>val</code>, 100% truy vấn đều có từ điển <code>target_soft</code> (vì phần lớn chứa chính <code>target_hard</code> với điểm <code>1.0</code>). Khi bóc tách chi tiết 4 mức trọng số thực tế (<code>1.0</code>, <code>0.5</code>, <code>0.2</code>, <code>-1.0</code>), có <strong>1.150 truy vấn <code>train</code></strong> (<code>530</code> nhãn <code>1.0</code> và <code>726</code> nhãn <code>0.5</code>) và <strong>96 truy vấn <code>val</code></strong> (<code>40</code> nhãn <code>1.0</code> và <code>61</code> nhãn <code>0.5</code>) có thêm ít nhất một đáp án phụ hợp lệ (<code>≥ 0,5</code>) ngoài <code>target_hard</code> và <code>reference</code>. Đồng thời có <strong>2.205 truy vấn <code>train</code></strong> (<code>3.028</code> nhãn) và <strong>570 truy vấn <code>val</code></strong> (<code>807</code> nhãn) mang trọng số <code>-1.0</code> (chỉ định loại trừ rõ ràng).</p>
+<figure><img loading="lazy" alt="Tổng quan phân bố split và trọng số target_soft của CIRR" src="./cirr_taxonomy_charts/fig01_cirr_splits_and_soft_targets.png" /><figcaption>Tổng quan phân bố split và trọng số target_soft của CIRR</figcaption></figure>
+<hr />
+<h2 id="sec-5">4. Hệ thống Phân loại Định tính Phép biến đổi Thị giác (<code>G1–G7</code>)</h2>
+<p>Khác với PinPoint (vốn có 6 nhãn ý định chính thức do MLLM gắn), CIRR chỉ cung cấp cặp ảnh và câu lệnh văn bản tự do. Khi phân rã toàn bộ <strong>36.554 truy vấn</strong> theo bản chất phép biến đổi thị giác giữa <code>reference</code> và <code>target_hard</code>, dữ liệu phân thành 7 nhóm định tính rõ rệt (<code>G1–G7</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Nhóm định tính</th>
+<th style="text-align: right;">Tổng (<code>N = 36.554</code>)</th>
+<th style="text-align: right;">Tỷ lệ</th>
+<th style="text-align: right;"><code>train</code></th>
+<th style="text-align: right;"><code>val</code></th>
+<th style="text-align: right;"><code>test1</code></th>
+<th style="text-align: right;">Độ dài TB</th>
+<th style="text-align: right;">Phụ thuộc Ref</th>
+<th style="text-align: left;">Ví dụ tiêu biểu (Split <code>val</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>G1: Thuộc tính &amp; Ngoại hình cùng đối tượng</strong></td>
+<td style="text-align: right;">7.460</td>
+<td style="text-align: right;">20,41%</td>
+<td style="text-align: right;">19,01%</td>
+<td style="text-align: right;">23,46%</td>
+<td style="text-align: right;">26,83%</td>
+<td style="text-align: right;">10,53</td>
+<td style="text-align: right;">54,92%</td>
+<td style="text-align: left;"><code>#12087</code>: <em>"same breed dog, focus on its head"</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G2: Số lượng &amp; Phép đếm</strong></td>
+<td style="text-align: right;"><strong>10.941</strong></td>
+<td style="text-align: right;"><strong>29,93%</strong></td>
+<td style="text-align: right;"><strong>31,09%</strong></td>
+<td style="text-align: right;"><strong>25,83%</strong></td>
+<td style="text-align: right;">26,18%</td>
+<td style="text-align: right;">12,10</td>
+<td style="text-align: right;">68,70%</td>
+<td style="text-align: left;"><code>#12060</code>: <em>"show three bottles of soft drink"</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G3: Phủ định &amp; Loại bỏ chi tiết</strong></td>
+<td style="text-align: right;">4.522</td>
+<td style="text-align: right;">12,37%</td>
+<td style="text-align: right;">12,85%</td>
+<td style="text-align: right;">11,70%</td>
+<td style="text-align: right;">9,79%</td>
+<td style="text-align: right;">12,46</td>
+<td style="text-align: right;"><strong>96,15%</strong></td>
+<td style="text-align: left;"><code>#12062</code>: <em>"Fewer paper towels per pack"</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G4: Thêm đối tượng &amp; Chi tiết mới</strong></td>
+<td style="text-align: right;">4.977</td>
+<td style="text-align: right;">13,62%</td>
+<td style="text-align: right;">14,24%</td>
+<td style="text-align: right;">12,94%</td>
+<td style="text-align: right;">10,08%</td>
+<td style="text-align: right;"><strong>12,48</strong></td>
+<td style="text-align: right;">76,71%</td>
+<td style="text-align: left;"><code>#12114</code>: <em>"Dog with human instead of another dog"</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G5: Tư thế, Hành động &amp; Góc nhìn</strong></td>
+<td style="text-align: right;">3.154</td>
+<td style="text-align: right;">8,63%</td>
+<td style="text-align: right;">8,52%</td>
+<td style="text-align: right;">9,73%</td>
+<td style="text-align: right;">8,22%</td>
+<td style="text-align: right;">10,45</td>
+<td style="text-align: right;">52,28%</td>
+<td style="text-align: left;"><code>#12100</code>: <em>"show the animal standing on dirt"</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G6: Bối cảnh, Nền &amp; Bố cục không gian</strong></td>
+<td style="text-align: right;">1.920</td>
+<td style="text-align: right;">5,25%</td>
+<td style="text-align: right;">5,03%</td>
+<td style="text-align: right;">6,12%</td>
+<td style="text-align: right;">5,86%</td>
+<td style="text-align: right;">9,40</td>
+<td style="text-align: right;"><strong>43,91%</strong></td>
+<td style="text-align: left;"><code>#12115</code>: <em>"put the human in background"</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G7: Chuyển đổi đối tượng / Mô tả mở</strong></td>
+<td style="text-align: right;">3.580</td>
+<td style="text-align: right;">9,79%</td>
+<td style="text-align: right;">9,25%</td>
+<td style="text-align: right;">10,21%</td>
+<td style="text-align: right;">13,04%</td>
+<td style="text-align: right;">8,01</td>
+<td style="text-align: right;">47,09%</td>
+<td style="text-align: left;"><code>#12095</code>: <em>"shot from an angle so that the surface is visible"</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ba phát hiện nổi bật từ bảng phân loại trên:
+1. <strong>Dấu ấn NLVR2 làm nhóm Số lượng &amp; Phép đếm (<code>G2</code>) chiếm tỷ trọng lớn nhất (29,93%):</strong> Do ảnh gốc của CIRR kế thừa từ bài toán suy luận cặp ảnh NLVR2 (vốn giàu câu hỏi đếm số lượng <em>two, three, more, fewer</em>), gần một phần ba toàn bộ truy vấn CIRR xoay quanh biến đổi số lượng thực thể.
+2. <strong>Độ dài câu lệnh tỷ lệ thuận với độ phức tạp thao tác:</strong> Nhóm Thêm chi tiết (<code>G4</code>: <code>12,48</code> từ) và Phủ định/Loại bỏ (<code>G3</code>: <code>12,46</code> từ) dài hơn rõ rệt so với nhóm Mô tả mở (<code>G7</code>: <code>8,01</code> từ) và Bối cảnh (<code>G6</code>: <code>9,40</code> từ).
+3. <strong>Dịch chuyển phân bố giữa <code>train</code> và <code>test1</code>:</strong> Tỷ lệ <code>G1</code> tăng từ <code>19,01%</code> (<code>train</code>) lên <code>23,46%</code> (<code>val</code>) và <code>26,83%</code> (<code>test1</code>), trong khi <code>G2</code> giảm từ <code>31,09%</code> (<code>train</code>) xuống <code>25,83%</code> (<code>val</code>) và <code>26,18%</code> (<code>test1</code>), phản ánh sự khác biệt nhẹ về mật độ chủ đề giữa các tập ảnh NLVR2 gốc.</p>
+<figure><img loading="lazy" alt="Phân bố 7 nhóm biến đổi định tính G1-G7 trên 3 split của CIRR" src="./cirr_taxonomy_charts/fig02_qualitative_taxonomy_G1_G7.png" /><figcaption>Phân bố 7 nhóm biến đổi định tính G1-G7 trên 3 split của CIRR</figcaption></figure>
+<p>Hình 10 dưới đây trực quan hóa trực tiếp các mẫu ảnh thật từ split <code>val</code> cho từng nhóm <code>G1–G7</code>, kèm hai ca biên quan trọng (<code>#12136</code> có distractor mang <code>target_soft ≥ 0,5</code> và <code>#14594</code> có nghịch đảo thị giác $\Delta_{\text{vis}} &lt; 0$):</p>
+<figure><img loading="lazy" alt="Bảng ảnh mẫu thực tế CIRR trên split val cho G1-G7 và 2 ca biên" src="./cirr_taxonomy_charts/fig10_visual_contact_sheet.png" /><figcaption>Bảng ảnh mẫu thực tế CIRR trên split val cho G1-G7 và 2 ca biên</figcaption></figure>
+<hr />
+<h2 id="sec-6">5. Giải phẫu Cấu trúc <code>img_set</code> (Tập con 6 Ảnh)</h2>
+<p>Đặc thù cốt lõi của CIRR là cơ chế đánh giá <code>Recall_subset@K</code> trên tập con <code>img_set</code> gồm 6 ảnh liên quan. Kiểm toán trên toàn bộ 4.351 <code>img_set</code> duy nhất cho thấy:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Chỉ số cấu trúc <code>img_set</code></th>
+<th style="text-align: center;"><code>train</code></th>
+<th style="text-align: center;"><code>val</code></th>
+<th style="text-align: center;"><code>test1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tỷ lệ <code>len(members) == 6</code></td>
+<td style="text-align: center;">100,0%</td>
+<td style="text-align: center;">100,0%</td>
+<td style="text-align: center;">100,0%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tỷ lệ <code>reference ∈ img_set</code></td>
+<td style="text-align: center;">100,0% (28.225)</td>
+<td style="text-align: center;">100,0% (4.181)</td>
+<td style="text-align: center;">100,0% (4.148)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tỷ lệ <code>target_hard ∈ img_set</code></td>
+<td style="text-align: center;">100,0% (28.225)</td>
+<td style="text-align: center;">100,0% (4.181)</td>
+<td style="text-align: center;"><em>Ẩn nhãn</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Truy vấn có toàn bộ <code>target_soft ⊆ img_set</code></td>
+<td style="text-align: center;">96,87% <em>(884 ca ngoài)</em></td>
+<td style="text-align: center;">93,76% <em>(261 ca ngoài)</em></td>
+<td style="text-align: center;"><em>Ẩn nhãn</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fan-out truy vấn / <code>img_set</code> (TB / Trung vị / Max)</td>
+<td style="text-align: center;">8,44 / 9,0 / 9</td>
+<td style="text-align: center;">8,31 / 9,0 / 9</td>
+<td style="text-align: center;">8,25 / 9,0 / 9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ảnh xuất hiện ở ≥ 2 <code>img_set</code> khác nhau</td>
+<td style="text-align: center;">2.621 (<strong>15,47%</strong>)</td>
+<td style="text-align: center;">549 (<strong>23,90%</strong>)</td>
+<td style="text-align: center;">542 (<strong>23,41%</strong>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Truy vấn có distractor mang <code>target_soft ≥ 0,5</code></td>
+<td style="text-align: center;">937 (<strong>3,32%</strong>)</td>
+<td style="text-align: center;">63 (<strong>1,51%</strong>)</td>
+<td style="text-align: center;"><em>Ẩn nhãn</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ngẫu nhiên <code>Recall_subset@1</code> vs. Global <code>Recall@1</code></td>
+<td style="text-align: center;">20,00% vs. 0,0059%</td>
+<td style="text-align: center;">20,00% vs. 0,0436%</td>
+<td style="text-align: center;">20,00% vs. 0,0432%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Những phát hiện này giải thích bản chất hai mặt của <code>img_set</code>:
+- <strong>Mức độ tái sử dụng cao và không hoàn toàn thuần nhất một chủ đề NLVR2:</strong> Trong <code>val</code>, gần một phần tư tổng số ảnh (<code>23,90%</code>) tham gia vào từ 2 <code>img_set</code> trở lên. Bên cạnh đó, mỗi <code>img_set</code> 6 ảnh trên <code>val</code> thường kết hợp từ <code>4</code> (<code>148</code> nhóm), <code>5</code> (<code>147</code> nhóm) hoặc <code>6</code> (<code>111</code> nhóm) mã <code>set_id</code> NLVR2 khác nhau, chứ không chỉ bó hẹp trong một cặp ảnh NLVR2 duy nhất.
+- <strong>Độ khó tương đối giữa Subset và Toàn Corpus:</strong> Khi loại bỏ <code>reference</code>, bài toán <code>Recall_subset@1</code> chỉ còn 1 ảnh đúng trên 4 nhiễu (mốc ngẫu nhiên <strong>20,00%</strong>), dễ hơn gấp <strong>459 lần</strong> so với tìm 1 ảnh đúng trên 2.296 ứng viên toàn split <code>val</code> (mốc ngẫu nhiên <strong>0,0436%</strong>). Tuy nhiên, 4 ảnh nhiễu trong <code>img_set</code> có độ tương đồng thị giác rất cao (xem Mục 7), và có <strong>3,32% truy vấn <code>train</code></strong> cùng <strong>1,51% truy vấn <code>val</code></strong> chứa ít nhất một ảnh nhiễu được gắn nhãn <code>target_soft ≥ 0,5</code> (như minh họa ở hàng Biên 1 của Hình 10).</p>
+<figure><img loading="lazy" alt="Giải phẫu cấu trúc img_set và phân bố fan-out truy vấn" src="./cirr_taxonomy_charts/fig03_img_set_anatomy_and_fanout.png" /><figcaption>Giải phẫu cấu trúc img_set và phân bố fan-out truy vấn</figcaption></figure>
+<hr />
+<h2 id="sec-7">6. Cấu trúc Ngôn ngữ, "Text-Only Solvability" &amp; 10 Chiều Thuộc tính</h2>
+<p>Một câu hỏi thường gặp trong nghiên cứu CIR là liệu câu lệnh văn bản có thực sự cần ảnh tham chiếu hay có thể giải trực tiếp bằng truy xuất văn bản thuần (<em>text-only retrieval</em>).</p>
+<ul>
+<li><strong>Tỷ lệ Phụ thuộc Ảnh gốc vs. Tự đủ nghĩa:</strong> Trên toàn bộ 36.554 truy vấn, có <strong>23.958 câu (65,54%)</strong> chứa các từ chỉ thị, đại từ hồi chiếu hoặc động từ so sánh/chỉnh sửa gắn chặt với <code>reference</code> (ví dụ: <em>same, instead, remove, fewer, another, it, its, darker</em>), trong khi <strong>12.596 câu (34,46%)</strong> mang cấu trúc mô tả độc lập không chứa dấu hiệu tham chiếu tường minh. Tỷ lệ phụ thuộc ảnh gốc giảm nhẹ qua các split: <code>66,74%</code> (<code>train</code>), <code>63,00%</code> (<code>val</code>) và <code>59,96%</code> (<code>test1</code>).</li>
+<li><strong>Phân hóa mạnh theo nhóm <code>G1–G7</code>:</strong> Nhóm Phủ định <code>G3</code> đạt mức phụ thuộc ảnh gốc cao nhất (<strong>96,15%</strong>), tiếp theo là Thêm chi tiết <code>G4</code> (<strong>76,71%</strong>) và Đếm <code>G2</code> (<strong>68,70%</strong>). Ngược lại, nhóm Bối cảnh <code>G6</code> và Mô tả mở <code>G7</code> có tỷ lệ câu tự đủ nghĩa lên tới <strong>56,09%</strong> và <strong>52,91%</strong> (ví dụ: <em>"put the human in background"</em> hay <em>"shot from an angle..."</em>).</li>
+</ul>
+<figure><img loading="lazy" alt="Tỷ lệ phụ thuộc ảnh gốc và phân bố độ dài câu lệnh theo split" src="./cirr_taxonomy_charts/fig04_text_only_solvability_and_length.png" /><figcaption>Tỷ lệ phụ thuộc ảnh gốc và phân bố độ dài câu lệnh theo split</figcaption></figure>
+<p>Khi quét toàn bộ 36.554 câu lệnh qua <strong>10 chiều thuộc tính thị giác–ngôn ngữ</strong> (Hình 5), ba chiều chiếm ưu thế tuyệt đối là <strong>Vị trí / Không gian (60,76%)</strong>, <strong>Loài vật / Đối tượng (48,30%)</strong> và <strong>Bối cảnh / Nền (40,12%)</strong>, theo sau là <strong>Màu sắc (36,41%)</strong> và <strong>Số lượng / Đếm (34,97%)</strong>. Các chiều tinh tế hơn như <strong>Kích thước / Tỷ lệ (9,97%)</strong>, <strong>Góc chụp / Cận cảnh (9,66%)</strong> và <strong>Ánh sáng / Thời tiết (6,00%)</strong> xuất hiện ít hơn rõ rệt.</p>
+<figure><img loading="lazy" alt="Ma trận 7 nhóm định tính x 10 chiều thuộc tính thị giác-ngôn ngữ" src="./cirr_taxonomy_charts/fig05_10_visual_attributes_heatmap.png" /><figcaption>Ma trận 7 nhóm định tính x 10 chiều thuộc tính thị giác-ngôn ngữ</figcaption></figure>
+<hr />
+<h2 id="sec-8">7. Hình học Không gian Thị giác (<code>OpenCLIP ViT-B-32</code>, Split <code>val</code>)</h2>
+<p>Để kiểm định khách quan độ khó phân tách thị giác bên trong <code>img_set</code>, chúng tôi đo độ tương đồng cosine giữa vector ảnh chuẩn hóa L2 của toàn bộ <strong>4.181 truy vấn <code>val</code></strong> (<code>2.297</code> ảnh):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Nhóm định tính (<code>val</code>)</th>
+<th style="text-align: right;">Số câu</th>
+<th style="text-align: center;">$\cos(e_{\text{ref}}, e_{\text{target_hard}})$</th>
+<th style="text-align: center;">$\cos(e_{\text{ref}}, e_{\text{dist_mean}})$</th>
+<th style="text-align: center;">$\cos(e_{\text{ref}}, e_{\text{dist_max}})$</th>
+<th style="text-align: center;">$\Delta_{\text{vis}}$ TB</th>
+<th style="text-align: center;">Nghịch đảo TB ($\Delta_{\text{vis}} &lt; 0$)</th>
+<th style="text-align: center;">Nghịch đảo Max ($\max &gt; \text{Target}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>G1: Thuộc tính &amp; Ngoại hình</strong></td>
+<td style="text-align: right;">981</td>
+<td style="text-align: center;">0,5720</td>
+<td style="text-align: center;">0,5662</td>
+<td style="text-align: center;">0,6685</td>
+<td style="text-align: center;">+0,0058</td>
+<td style="text-align: center;">46,99%</td>
+<td style="text-align: center;">79,00%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G2: Số lượng &amp; Phép đếm</strong></td>
+<td style="text-align: right;">1.080</td>
+<td style="text-align: center;">0,5881</td>
+<td style="text-align: center;">0,5804</td>
+<td style="text-align: center;">0,6814</td>
+<td style="text-align: center;">+0,0077</td>
+<td style="text-align: center;">46,57%</td>
+<td style="text-align: center;">78,89%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G3: Phủ định &amp; Loại bỏ</strong></td>
+<td style="text-align: right;">489</td>
+<td style="text-align: center;">0,5948</td>
+<td style="text-align: center;">0,5846</td>
+<td style="text-align: center;">0,6736</td>
+<td style="text-align: center;">+0,0101</td>
+<td style="text-align: center;">46,42%</td>
+<td style="text-align: center;">77,91%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G4: Thêm đối tượng mới</strong></td>
+<td style="text-align: right;">541</td>
+<td style="text-align: center;">0,5607</td>
+<td style="text-align: center;">0,5580</td>
+<td style="text-align: center;">0,6601</td>
+<td style="text-align: center;">+0,0027</td>
+<td style="text-align: center;">47,69%</td>
+<td style="text-align: center;"><strong>81,33%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G5: Tư thế &amp; Hành động</strong></td>
+<td style="text-align: right;">407</td>
+<td style="text-align: center;"><strong>0,6187</strong></td>
+<td style="text-align: center;"><strong>0,6007</strong></td>
+<td style="text-align: center;"><strong>0,6838</strong></td>
+<td style="text-align: center;"><strong>+0,0180</strong></td>
+<td style="text-align: center;"><strong>42,75%</strong></td>
+<td style="text-align: center;"><strong>73,71%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G6: Bối cảnh &amp; Bố cục</strong></td>
+<td style="text-align: right;">256</td>
+<td style="text-align: center;">0,5539</td>
+<td style="text-align: center;">0,5607</td>
+<td style="text-align: center;">0,6576</td>
+<td style="text-align: center;"><strong>-0,0069</strong></td>
+<td style="text-align: center;">50,78%</td>
+<td style="text-align: center;">79,30%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>G7: Đổi đối tượng / Mở</strong></td>
+<td style="text-align: right;">427</td>
+<td style="text-align: center;">0,5283</td>
+<td style="text-align: center;">0,5340</td>
+<td style="text-align: center;">0,6399</td>
+<td style="text-align: center;"><strong>-0,0057</strong></td>
+<td style="text-align: center;"><strong>53,16%</strong></td>
+<td style="text-align: center;">79,86%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Toàn bộ split <code>val</code></strong></td>
+<td style="text-align: right;"><strong>4.181</strong></td>
+<td style="text-align: center;"><strong>0,5763</strong></td>
+<td style="text-align: center;"><strong>0,5707</strong></td>
+<td style="text-align: center;"><strong>0,6692</strong></td>
+<td style="text-align: center;"><strong>+0,0056</strong></td>
+<td style="text-align: center;"><strong>47,36%</strong></td>
+<td style="text-align: center;"><strong>78,74%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ba bằng chứng hình học quan trọng rút ra từ không gian <code>ViT-B-32</code>:
+1. <strong>Độ tụ cực cao bên trong <code>img_set</code>:</strong> Độ tương đồng cặp trung bình giữa các ảnh trong cùng một <code>img_set</code> đạt <strong>0,5546</strong>, cao hơn gấp đôi mức nền ngẫu nhiên toàn corpus <code>val</code> (<strong>0,2624</strong>). Điều này xác nhận <code>img_set</code> thực sự tạo thành một cụm nhiễu đồng dạng rất chặt về mặt thị giác.
+2. <strong>Biên phân tách $\Delta_{\text{vis}}$ gần như bằng 0 và tỷ lệ nghịch đảo lớn:</strong> Trung bình toàn <code>val</code>, $\Delta_{\text{vis}} = +0,0056$ quá nhỏ khiến <strong>47,36% truy vấn</strong> (1.980/4.181) có trung bình 4 ảnh nhiễu giống ảnh gốc hơn cả ảnh đích, và <strong>78,74%</strong> (3.292/4.181) có ít nhất 1 ảnh nhiễu vượt mặt ảnh đích. Hai nhóm thay đổi không gian/chủ thể mạnh nhất là <code>G6</code> (<code>-0,0069</code>) và <code>G7</code> (<code>-0,0057</code>) có biên âm rõ rệt.
+3. <strong>Tính nhất quán của nhãn <code>target_soft</code>:</strong> Các ảnh mang <code>target_soft ≥ 0,5</code> đạt độ tương đồng với <code>reference</code> lên tới <strong>0,7689</strong>, trong khi các ảnh mang <code>target_soft = -1,0</code> tụt xuống <strong>0,3514</strong>, phản ánh sự phân tầng nhất quán giữa mức độ tương đồng thị giác và đánh giá của người gắn nhãn.</p>
+<figure><img loading="lazy" alt="Hình học không gian thị giác OpenCLIP ViT-B-32 trên split val" src="./cirr_taxonomy_charts/fig06_visual_embedding_geometry.png" /><figcaption>Hình học không gian thị giác OpenCLIP ViT-B-32 trên split val</figcaption></figure>
+<hr />
+<h2 id="sec-9">8. Giải phẫu Corpus, Kiểm toán Vệ sinh Dữ liệu &amp; Độ lệch Lấy mẫu</h2>
+<h3 id="sec-10">8.1. Giải phẫu Corpus &amp; Kiểm toán Vệ sinh Dữ liệu</h3>
+<p>Khác với nhiều bộ dữ liệu web bị dư thừa ảnh nền hoặc rò rỉ tệp hỏng, kết cấu corpus của CIRR rất gọn nhưng vẫn tồn tại một số điểm cần lưu ý ở cấp độ chú thích:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Hạng mục kiểm toán</th>
+<th style="text-align: center;"><code>train</code></th>
+<th style="text-align: center;"><code>val</code></th>
+<th style="text-align: center;"><code>test1</code></th>
+<th style="text-align: left;">Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ảnh không tham gia (<code>unused_orphan</code>)</td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: left;">100% ảnh đều nằm trong ít nhất 1 <code>img_set</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ảnh chỉ đóng vai trò distractor</td>
+<td style="text-align: center;">197 (1,16%)</td>
+<td style="text-align: center;">32 (1,39%)</td>
+<td style="text-align: center;">137 (5,92%)</td>
+<td style="text-align: left;">Không xuất hiện làm <code>reference</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ảnh thiếu / hỏng tệp PNG trên đĩa</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>0 / 0</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: left;">2.297/2.297 ảnh <code>val</code> đọc sạch</td>
+</tr>
+<tr>
+<td style="text-align: left;">Chồng lấn ảnh giữa các split</td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: left;">Tuyệt đối không rò rỉ giữa <code>train</code>/<code>val</code>/<code>test1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>reference == target_hard</code></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><em>Ẩn</em></td>
+<td style="text-align: left;">Không có lỗi tự ánh xạ chính mình</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cặp có hướng <code>(ref, target_hard)</code> trùng lặp</td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;"><em>Ẩn</em></td>
+<td style="text-align: left;">Mỗi cặp có hướng là duy nhất</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cặp đảo chiều (<code>A→B</code> và <code>B→A</code>)</td>
+<td style="text-align: center;"><strong>106</strong></td>
+<td style="text-align: center;"><strong>45</strong></td>
+<td style="text-align: center;"><em>Ẩn</em></td>
+<td style="text-align: left;">Một số cặp được đặt câu lệnh theo 2 chiều</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>reference ∈ target_soft</code></td>
+<td style="text-align: center;"><strong>506</strong></td>
+<td style="text-align: center;"><strong>37</strong></td>
+<td style="text-align: center;"><em>Ẩn</em></td>
+<td style="text-align: left;">Ảnh gốc lọt vào từ điển <code>target_soft</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>target_hard ∉ target_soft</code></td>
+<td style="text-align: center;"><strong>498</strong></td>
+<td style="text-align: center;"><strong>37</strong></td>
+<td style="text-align: center;"><em>Ẩn</em></td>
+<td style="text-align: left;">Không phải 100% <code>target_hard</code> có mặt trong <code>target_soft</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Câu lệnh trùng văn bản tuyệt đối</td>
+<td style="text-align: center;"><strong>288</strong></td>
+<td style="text-align: center;"><strong>24</strong></td>
+<td style="text-align: center;"><strong>14</strong></td>
+<td style="text-align: left;">Các truy vấn khác ảnh nhưng trùng y nguyên text</td>
+</tr>
+<tr>
+<td style="text-align: left;">Câu lệnh siêu ngắn ($\le 3$ từ)</td>
+<td style="text-align: center;"><strong>285</strong></td>
+<td style="text-align: center;"><strong>37</strong></td>
+<td style="text-align: center;"><strong>47</strong></td>
+<td style="text-align: left;">Trong <code>test1</code> ghi nhận câu lệnh rỗng (<code>0</code> từ)</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img loading="lazy" alt="Giải phẫu corpus và kiểm toán vệ sinh dữ liệu CIRR" src="./cirr_taxonomy_charts/fig07_corpus_anatomy_and_hygiene_audit.png" /><figcaption>Giải phẫu corpus và kiểm toán vệ sinh dữ liệu CIRR</figcaption></figure>
+<h3 id="sec-11">8.2. Kiểm định Độ lệch Lấy mẫu của Tập con 500 Truy vấn Đầu (<code>val[:500]</code>)</h3>
+<p>Khi thử nghiệm nhanh trên 500 truy vấn đầu tiên của <code>cap.rc2.val.json</code> (so với toàn bộ <code>4.181</code> truy vấn <code>val</code>), mẫu con này chỉ phủ <strong>79/503</strong> nhóm <code>img_set</code> (15,7%) và <strong>321/2.165</strong> ảnh gốc (14,8%). Kiểm định thống kê cho thấy tập 500 đầu <strong>không đại diện đồng nhất</strong> cho toàn split <code>val</code> ($\chi^2 = 11,755$, $p = 0,0677$):
+- <strong>Lấy mẫu thiếu có ý nghĩa thống kê:</strong> Nhóm Đếm <strong><code>G2</code></strong> chỉ chiếm <strong>21,40%</strong> ở tập 500 so với <strong>25,83%</strong> trên toàn <code>val</code> (<strong>-4,43</strong> điểm %, $z = -2,152$, $p = 0,0314$).
+- <strong>Lấy mẫu dư có ý nghĩa thống kê:</strong> Nhóm Thêm chi tiết <strong><code>G4</code></strong> tăng lên <strong>16,60%</strong> so với <strong>12,94%</strong> (<strong>+3,66</strong> điểm %, $z = +2,276$, $p = 0,0229$).
+- <strong>Lệch tỷ lệ phụ thuộc ảnh gốc:</strong> Tập 500 đầu chỉ có <strong>57,80%</strong> câu lệnh phụ thuộc ảnh gốc so với <strong>63,00%</strong> trên toàn <code>val</code> ($p = 0,0233$), tức vô tình dễ hơn về mặt <em>text-only</em> so với phân bố thật của <code>val</code>.</p>
+<figure><img loading="lazy" alt="Kiểm định độ lệch lấy mẫu tập con 500 câu đầu vs Full val" src="./cirr_taxonomy_charts/fig08_sampling_bias_500_vs_val.png" /><figcaption>Kiểm định độ lệch lấy mẫu tập con 500 câu đầu vs Full val</figcaption></figure>
+<hr />
+<h2 id="sec-12">9. Thảo luận Đối chiếu: CIRR (ICCV 2021) vs. PinPoint (CVPR 2026) &amp; Giới hạn</h2>
+<p>Đặt kết quả kiểm toán CIRR cạnh số liệu thực đo của <strong>PinPoint</strong> (Mahadev et al., 2026) trong <a href="./PinPoint_Query_Taxonomy_Report.md">PinPoint_Query_Taxonomy_Report.md</a> làm nổi bật bước chuyển dịch thiết kế benchmark CIR trong giai đoạn 2021–2026:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Phương diện nội tại</th>
+<th style="text-align: left;">CIRR (Liu et al., ICCV 2021)</th>
+<th style="text-align: left;">PinPoint (Mahadev et al., CVPR 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Quy mô truy vấn / Corpus ảnh</td>
+<td style="text-align: left;"><strong>36.554</strong> truy vấn / <strong>21.551</strong> ảnh (3 splits)</td>
+<td style="text-align: left;"><strong>7.635</strong> truy vấn / <strong>109.600</strong> ảnh (<code>index_signatures</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nguồn ảnh &amp; Chủ đề</td>
+<td style="text-align: left;">Ghép cặp NLVR2 (đời thực, thiên về đếm/so sánh)</td>
+<td style="text-align: left;">Ảnh Pinterest 23 miền thị giác (thời trang, nội thất, nghệ thuật)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Số ảnh tham chiếu / truy vấn</td>
+<td style="text-align: left;">100% đơn ảnh</td>
+<td style="text-align: left;">88,28% đơn ảnh + <strong>11,72%</strong> đa ảnh (<code>895</code> câu)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Đáp án đúng / Hard Negatives</td>
+<td style="text-align: left;">1 <code>target_hard</code> (+ soft <code>≥0,5</code> ở <code>1,51%–3,32%</code>) / 4 distractor</td>
+<td style="text-align: left;">Trung bình sạch <strong>8,72</strong> Pos / <strong>32,55</strong> Hard Negatives</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cơ chế đánh giá đặc thù</td>
+<td style="text-align: left;">Tập con 6 ảnh (<code>img_set</code>) + toàn split <code>val</code> (<code>2.297</code>)</td>
+<td style="text-align: left;">Toàn corpus <code>109.600</code> (không có tập con 6 ảnh)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tỷ lệ Phủ định / Loại bỏ</td>
+<td style="text-align: left;"><strong>12,37%</strong> (<code>G3</code> trên toàn bộ CIRR)</td>
+<td style="text-align: left;"><strong>11,09%</strong> (<code>G2</code> sau làm sạch nhãn)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tỷ lệ câu lệnh phụ thuộc ảnh gốc</td>
+<td style="text-align: left;"><strong>65,54%</strong> (<code>34,46%</code> tự đủ nghĩa)</td>
+<td style="text-align: left;"><strong>89,63%</strong> (<code>M1+M2+M4</code> biến đổi/kết hợp; <code>10,37%</code> mở <code>M3</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bất thường vệ sinh dữ liệu chính</td>
+<td style="text-align: left;"><code>ref ∈ target_soft</code> (<code>506</code> train / <code>37</code> val), câu rỗng <code>test1</code></td>
+<td style="text-align: left;">Lặp <code>Neg</code> (99,27%), <code>None</code> (88,13%), <code>Pos ∩ Neg</code> (4,06%), <code>Ref1 ∈ Pos</code> (0,73%)</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img loading="lazy" alt="Đối chiếu cấu trúc nội tại giữa CIRR và PinPoint" src="./cirr_taxonomy_charts/fig09_cirr_vs_pinpoint_comparison.png" /><figcaption>Đối chiếu cấu trúc nội tại giữa CIRR và PinPoint</figcaption></figure>
+<p><strong>Giới hạn của kiểm toán hiện tại:</strong> (1) Bộ phân loại <code>G1–G7</code> dựa trên quy tắc từ vựng–cú pháp xác định để đảm bảo tính tái lập trên 36.554 câu, chưa thay thế hoàn toàn đánh giá ngữ nghĩa thủ công cho các ca ẩn dụ hoặc viết sai chính tả. (2) Do <code>test1</code> ẩn <code>target_hard</code> và <code>target_soft</code>, toàn bộ phân tích nhãn đích và hình học thị giác tập trung trên <code>train</code> và <code>val</code> (riêng trích xuất embedding <code>ViT-B-32</code> thực hiện trên trọn bộ 2.297 ảnh <code>val</code>).</p>
+<hr />
+<h2 id="sec-13">10. Tài liệu Tham khảo (APA 7.0)</h2>
+<ul>
+<li>Baldrati, A., Agnolucci, L., Bertini, M., &amp; Del Bimbo, A. (2023). Zero-shot composed image retrieval with textual inversion. <em>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</em>, 15338–15347.</li>
+<li>Liu, Z., Rodriguez-Opazo, C., Teney, D., &amp; Gould, S. (2021). Image retrieval on real-life images with pre-trained vision-and-language models. <em>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</em>, 2125–2134.</li>
+<li>Mahadev, N., et al. (2026). PinPoint: A benchmark for fine-grained composed image retrieval across visual domains. <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>.</li>
+<li>Suhr, A., Zhou, S., Zhang, A., Zhang, I., Bai, H., &amp; Artzi, Y. (2019). A corpus for reasoning about natural language grounded in photographs. <em>Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL)</em>, 6418–6428.</li>
+</ul>
+</main>
+</body>
+</html>
