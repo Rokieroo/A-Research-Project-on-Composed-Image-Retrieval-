@@ -1,0 +1,1698 @@
+{
+  "ref_in_gt": [],
+  "target_not_in_gt": [],
+  "target_not_first_gt": [],
+  "dup_in_gt": [],
+  "dup_captions_val": [],
+  "dup_captions_test": [
+    {
+      "rc": "has a body of water in the background",
+      "count": 2
+    },
+    {
+      "rc": "are in the same number and in the water",
+      "count": 2
+    },
+    {
+      "rc": "shows a kitchen in the background",
+      "count": 2
+    },
+    {
+      "rc": "is shot in greyscale",
+      "count": 2
+    }
+  ],
+  "dup_captions_cross_split": [
+    "is seen from the front",
+    "is shot in greyscale"
+  ],
+  "dup_ref_caption_pairs": [
+    {
+      "ref": 304135,
+      "rc": "are in the same number and in the water",
+      "count": 2
+    }
+  ],
+  "cross_split_ref_overlap": [
+    185057
+  ],
+  "shared_concept_leakage_val": [
+    {
+      "id": 1,
+      "shared_concept": "a dog with a hat",
+      "relative_caption": "has a dog of a different breed and shows a jolly roger",
+      "overlap": [
+        "dog"
+      ]
+    },
+    {
+      "id": 6,
+      "shared_concept": "a desk with a keyboard and a screen",
+      "relative_caption": "has a person using the computer and the desk is more organized",
+      "overlap": [
+        "desk"
+      ]
+    },
+    {
+      "id": 7,
+      "shared_concept": "a rider on a motorbike carrying a big load",
+      "relative_caption": "is carrying fruit",
+      "overlap": [
+        "carrying"
+      ]
+    },
+    {
+      "id": 11,
+      "shared_concept": "multiple benches in rows in greyscale",
+      "relative_caption": "is shot with the same style and most of the benches are empty",
+      "overlap": [
+        "benches"
+      ]
+    },
+    {
+      "id": 19,
+      "shared_concept": "a woman walking a dog",
+      "relative_caption": "has only one of them, the woman is talking on the phone and the photo is brighter",
+      "overlap": [
+        "woman"
+      ]
+    },
+    {
+      "id": 25,
+      "shared_concept": "a bathtub with a window behind it",
+      "relative_caption": "is shot from the same angle, is brighter and the window is larger",
+      "overlap": [
+        "window"
+      ]
+    },
+    {
+      "id": 46,
+      "shared_concept": "a white kitchen with an island",
+      "relative_caption": "has a more modern style and the island has the same color as the kitchen",
+      "overlap": [
+        "island",
+        "kitchen"
+      ]
+    },
+    {
+      "id": 51,
+      "shared_concept": "a person holding an umbrella in the snow",
+      "relative_caption": "has only one person and is walking away from the camera",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 54,
+      "shared_concept": "two policemen riding horses in a street",
+      "relative_caption": "is shot from a different angle and the horses are white",
+      "overlap": [
+        "horses"
+      ]
+    },
+    {
+      "id": 58,
+      "shared_concept": "a parking meter seen from the front",
+      "relative_caption": "is green, has a different shape and is seen from a closer distance",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 75,
+      "shared_concept": "a woman holding a glass of wine facing the camera",
+      "relative_caption": "has people in the background and the glass is on a bar counter",
+      "overlap": [
+        "glass"
+      ]
+    },
+    {
+      "id": 76,
+      "shared_concept": "a slice of cake on a plate",
+      "relative_caption": "has a chocolate topping and is on a white plate",
+      "overlap": [
+        "plate"
+      ]
+    },
+    {
+      "id": 81,
+      "shared_concept": "a train seen from behind",
+      "relative_caption": "is seen from the same angle, is green and is surrounded by greenery",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 86,
+      "shared_concept": "a bike and a car at a traffic light",
+      "relative_caption": "has two people on the same bike",
+      "overlap": [
+        "bike"
+      ]
+    },
+    {
+      "id": 88,
+      "shared_concept": "a full-body man wearing a suit and a tie",
+      "relative_caption": "wears a darker suit and the photo is shot in greyscale",
+      "overlap": [
+        "suit"
+      ]
+    },
+    {
+      "id": 93,
+      "shared_concept": "an open box of sweets",
+      "relative_caption": "has only one box and has one person next to it",
+      "overlap": [
+        "box"
+      ]
+    },
+    {
+      "id": 105,
+      "shared_concept": "a person holding an umbrella with a blue sky in the background",
+      "relative_caption": "is a woman and the umbrella is brighter",
+      "overlap": [
+        "umbrella"
+      ]
+    },
+    {
+      "id": 111,
+      "shared_concept": "two people eating food",
+      "relative_caption": "are eating sandwiches instead of pizza and are wearing glasses",
+      "overlap": [
+        "eating"
+      ]
+    },
+    {
+      "id": 115,
+      "shared_concept": "a person brushing their teeth",
+      "relative_caption": "shows a person of the same sex holding a baby",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 116,
+      "shared_concept": "a bus shot with a motion blur effect",
+      "relative_caption": "has a spray-painted design on the side and the photo has the same effect",
+      "overlap": [
+        "effect"
+      ]
+    },
+    {
+      "id": 125,
+      "shared_concept": "an elephant immersed in the water of a river",
+      "relative_caption": "has more elephants, no people and no buildings and the water is bluer",
+      "overlap": [
+        "water"
+      ]
+    },
+    {
+      "id": 134,
+      "shared_concept": "a white toilet and a sink",
+      "relative_caption": "instead of having a mirror has a window over the sink",
+      "overlap": [
+        "sink"
+      ]
+    },
+    {
+      "id": 142,
+      "shared_concept": "a cat on an outdoor chair",
+      "relative_caption": "has a bench instead of a chair and there are two cats",
+      "overlap": [
+        "chair"
+      ]
+    },
+    {
+      "id": 149,
+      "shared_concept": "a cat in front of a bike leaning against the wall",
+      "relative_caption": "is shot from the same angle and the bike has a different color",
+      "overlap": [
+        "bike"
+      ]
+    },
+    {
+      "id": 152,
+      "shared_concept": "a person holding a pink umbrella",
+      "relative_caption": "is seen from a greater distance and the umbrella has the same color",
+      "overlap": [
+        "umbrella"
+      ]
+    },
+    {
+      "id": 160,
+      "shared_concept": "a cat under an umbrella resting on the ground",
+      "relative_caption": "has both the cat and the umbrella in black color",
+      "overlap": [
+        "cat",
+        "umbrella"
+      ]
+    },
+    {
+      "id": 173,
+      "shared_concept": "a dog holding a frisbee in its mouth",
+      "relative_caption": "has a black dog and snow",
+      "overlap": [
+        "dog"
+      ]
+    },
+    {
+      "id": 186,
+      "shared_concept": "two close-up baseball players in greyscale",
+      "relative_caption": "are not standing and are wearing baseball caps",
+      "overlap": [
+        "baseball"
+      ]
+    },
+    {
+      "id": 191,
+      "shared_concept": "a man from behind with a suitcase in his hand",
+      "relative_caption": "has buildings in the background and the man is carrying also another bag",
+      "overlap": [
+        "man"
+      ]
+    },
+    {
+      "id": 196,
+      "shared_concept": "a rainbow-colored open umbrella seen from the back",
+      "relative_caption": "is bigger, has the same color pattern, is on a beach and is seen from a farther distance and from a similar angle",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 198,
+      "shared_concept": "animals on grass seen from the side and from a distance with the sky in the background",
+      "relative_caption": "has more animals, is taken from the same angle and has cows instead of sheep",
+      "overlap": [
+        "animals"
+      ]
+    },
+    {
+      "id": 201,
+      "shared_concept": "a man skateboarding seen from behind",
+      "relative_caption": "shows the man wearing a t-shirt, is in color, is taken from the same angle and has no other people",
+      "overlap": [
+        "man"
+      ]
+    },
+    {
+      "id": 206,
+      "shared_concept": "a white plate with some food and a fork next to it",
+      "relative_caption": "has broccoli in the food and there is a knife",
+      "overlap": [
+        "food"
+      ]
+    },
+    {
+      "id": 211,
+      "shared_concept": "a close-up man wearing sunglasses talking on the phone",
+      "relative_caption": "has the sunglasses on his head and the photo is shot from the same distance",
+      "overlap": [
+        "sunglasses"
+      ]
+    },
+    {
+      "id": 217,
+      "shared_concept": "a person playing the Wii in front of a TV",
+      "relative_caption": "has some shelves in the background and the person is a child",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 218,
+      "shared_concept": "a woman doing the dishes seen from the side",
+      "relative_caption": "is shot from the same angle and the woman is wearing a face mask",
+      "overlap": [
+        "woman"
+      ]
+    }
+  ],
+  "shared_concept_leakage_test": [
+    {
+      "id": 4,
+      "shared_concept": "a box of donuts",
+      "relative_caption": "shows only one box placed inside a car",
+      "overlap": [
+        "box"
+      ]
+    },
+    {
+      "id": 6,
+      "shared_concept": "a child wearing a chef's hat and an apron",
+      "relative_caption": "has more colorful apron and he is looking at the camera",
+      "overlap": [
+        "apron"
+      ]
+    },
+    {
+      "id": 10,
+      "shared_concept": "a train wagon seen from the inside",
+      "relative_caption": "shows the dining wagon",
+      "overlap": [
+        "wagon"
+      ]
+    },
+    {
+      "id": 11,
+      "shared_concept": "a person talking on the phone with water in the background",
+      "relative_caption": "has only one person and he is lying down",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 12,
+      "shared_concept": "a bowl of fruit in the foreground",
+      "relative_caption": "has bananas sliced in half, apples, more fruit and no peach",
+      "overlap": [
+        "fruit"
+      ]
+    },
+    {
+      "id": 23,
+      "shared_concept": "a person seen from the front sitting on a bench using a laptop",
+      "relative_caption": "is shot from the same angle and shows only one person",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 31,
+      "shared_concept": "a woman on a bench",
+      "relative_caption": "is shot in greyscale, the photo has a different background and the woman is looking at a phone",
+      "overlap": [
+        "woman"
+      ]
+    },
+    {
+      "id": 32,
+      "shared_concept": "a dog with a book in front of him",
+      "relative_caption": "is of a different breed and the book is open",
+      "overlap": [
+        "book"
+      ]
+    },
+    {
+      "id": 39,
+      "shared_concept": "a living room with a sofa and blue walls",
+      "relative_caption": "has walls of a similar color and there is a guitar",
+      "overlap": [
+        "walls"
+      ]
+    },
+    {
+      "id": 49,
+      "shared_concept": "children wearing school uniforms seen from a close distance",
+      "relative_caption": "is shot in greyscale from a similar distance and shows more of them",
+      "overlap": [
+        "distance"
+      ]
+    },
+    {
+      "id": 50,
+      "shared_concept": "multiple people eating at a table with rain umbrellas",
+      "relative_caption": "are eating in a garden and the umbrellas are colored",
+      "overlap": [
+        "eating",
+        "umbrellas"
+      ]
+    },
+    {
+      "id": 51,
+      "shared_concept": "several wine glasses next to each other",
+      "relative_caption": "shows a person filling the glasses and the wine is white instead of red",
+      "overlap": [
+        "glasses",
+        "wine"
+      ]
+    },
+    {
+      "id": 52,
+      "shared_concept": "a car in a snowy street",
+      "relative_caption": "is shot from the same angle and the car is a red pickup",
+      "overlap": [
+        "car"
+      ]
+    },
+    {
+      "id": 54,
+      "shared_concept": "a person sitting outdoors and using a laptop",
+      "relative_caption": "is resting on a table and the photo shows only one person in the foreground",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 55,
+      "shared_concept": "three people using a computer seen from the front",
+      "relative_caption": "shows the same number of people sitting on a bed and bare feet in the foreground",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 61,
+      "shared_concept": "a man standing next to a semaphore",
+      "relative_caption": "has a red semaphore instead of a green one",
+      "overlap": [
+        "semaphore"
+      ]
+    },
+    {
+      "id": 63,
+      "shared_concept": "a Dell laptop on a table",
+      "relative_caption": "is of the same brand and is placed on an outdoor table",
+      "overlap": [
+        "table"
+      ]
+    },
+    {
+      "id": 69,
+      "shared_concept": "a close-up bowl filled with fruit",
+      "relative_caption": "shows only one type of fruit",
+      "overlap": [
+        "fruit"
+      ]
+    },
+    {
+      "id": 74,
+      "shared_concept": "sliced carrots",
+      "relative_caption": "are sliced in a different shapes and inside a clear glass bowl",
+      "overlap": [
+        "sliced"
+      ]
+    },
+    {
+      "id": 78,
+      "shared_concept": "a person in a hospital bed",
+      "relative_caption": "is in color and shows the person using a phone",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 88,
+      "shared_concept": "an umbrellas roof",
+      "relative_caption": "is shot indoors and the umbrellas are more colored",
+      "overlap": [
+        "umbrellas"
+      ]
+    },
+    {
+      "id": 95,
+      "shared_concept": "a girl laying on a bed",
+      "relative_caption": "shows only one girl and she is using a laptop",
+      "overlap": [
+        "girl"
+      ]
+    },
+    {
+      "id": 97,
+      "shared_concept": "a fire hydrant painted with the design of a flag",
+      "relative_caption": "is painted with a different flag",
+      "overlap": [
+        "flag",
+        "painted"
+      ]
+    },
+    {
+      "id": 112,
+      "shared_concept": "a person in public transport with luggage",
+      "relative_caption": "shows only one person and more luggage",
+      "overlap": [
+        "luggage",
+        "person"
+      ]
+    },
+    {
+      "id": 113,
+      "shared_concept": "a close-up person holding a glass of red wine in their hand",
+      "relative_caption": "is talking on the phone and the person is a man instead of a woman",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 120,
+      "shared_concept": "a person under the covers with animals on a bed",
+      "relative_caption": "has fewer animals and more cats",
+      "overlap": [
+        "animals"
+      ]
+    },
+    {
+      "id": 122,
+      "shared_concept": "a person playing beach volley",
+      "relative_caption": "is shot in greyscale and shows more people playing",
+      "overlap": [
+        "playing"
+      ]
+    },
+    {
+      "id": 131,
+      "shared_concept": "a closed laptop on an empty table in the foreground",
+      "relative_caption": "has a book on it and the table is made of wood",
+      "overlap": [
+        "table"
+      ]
+    },
+    {
+      "id": 132,
+      "shared_concept": "a man wearing a suit checking his phone",
+      "relative_caption": "is younger, wears a black suit and the photo is shot from the same angle",
+      "overlap": [
+        "suit"
+      ]
+    },
+    {
+      "id": 133,
+      "shared_concept": "a dog in the foreground reflected in a mirror in the background",
+      "relative_caption": "is farther from the mirror and the photo has only one of them",
+      "overlap": [
+        "mirror"
+      ]
+    },
+    {
+      "id": 136,
+      "shared_concept": "a person with an umbrella indoors seen from the front",
+      "relative_caption": "is seen from the same angle and is wearing sunglasses",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 139,
+      "shared_concept": "a standing woman holding an umbrella seen from the front",
+      "relative_caption": "has more trees in the background and the umbrella is darker",
+      "overlap": [
+        "umbrella"
+      ]
+    },
+    {
+      "id": 144,
+      "shared_concept": "three adults cooking in a home kitchen",
+      "relative_caption": "has the same number of adults and there is a child",
+      "overlap": [
+        "adults"
+      ]
+    },
+    {
+      "id": 147,
+      "shared_concept": "a boy using a laptop",
+      "relative_caption": "has the laptop on its knees and is seen from behind",
+      "overlap": [
+        "laptop"
+      ]
+    },
+    {
+      "id": 154,
+      "shared_concept": "a pair of horses pulling a wagon",
+      "relative_caption": "has only two of them, the photo is taken from a different angle, has a bluer sky and there are people on the wagon",
+      "overlap": [
+        "wagon"
+      ]
+    },
+    {
+      "id": 159,
+      "shared_concept": "a dog inside a car",
+      "relative_caption": "has its head out of the car and is turned away from the camera",
+      "overlap": [
+        "car"
+      ]
+    },
+    {
+      "id": 164,
+      "shared_concept": "a motorbike in the foreground seen from the side",
+      "relative_caption": "has a different color, is seen from the same angle and the photo has a body of water in the background",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 165,
+      "shared_concept": "a skier seen from the front",
+      "relative_caption": "wears a blue suit, is seen from the same angle and the sky is not visible",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 166,
+      "shared_concept": "a ship in front of a beach",
+      "relative_caption": "has more beach umbrellas",
+      "overlap": [
+        "beach"
+      ]
+    },
+    {
+      "id": 167,
+      "shared_concept": "people sitting on a bench seen from the back in front of the sea",
+      "relative_caption": "is zoomed in and has more people",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 169,
+      "shared_concept": "a person dressed as a military",
+      "relative_caption": "has more people dressed similarly and they are sitting at a dining table",
+      "overlap": [
+        "dressed"
+      ]
+    },
+    {
+      "id": 179,
+      "shared_concept": "a phone held by a hand seen from a close distance",
+      "relative_caption": "is seen from the front and the phone is an iPhone",
+      "overlap": [
+        "phone",
+        "seen"
+      ]
+    },
+    {
+      "id": 183,
+      "shared_concept": "a woman sitting on a bench with trees in the background",
+      "relative_caption": "has no buildings in the background, shows more trees, is zoomed in and the girl is not smiling",
+      "overlap": [
+        "trees"
+      ]
+    },
+    {
+      "id": 184,
+      "shared_concept": "a surfboard held vertically leaning on the grass",
+      "relative_caption": "is mostly white and is held by a person",
+      "overlap": [
+        "held"
+      ]
+    },
+    {
+      "id": 187,
+      "shared_concept": "a kitchen counter with bottles on it",
+      "relative_caption": "has more bottles",
+      "overlap": [
+        "bottles"
+      ]
+    },
+    {
+      "id": 191,
+      "shared_concept": "people at a table eating pizza",
+      "relative_caption": "has more people and the table is round",
+      "overlap": [
+        "people",
+        "table"
+      ]
+    },
+    {
+      "id": 195,
+      "shared_concept": "an old woman using a device on her own",
+      "relative_caption": "is using a laptop instead of a phone",
+      "overlap": [
+        "using"
+      ]
+    },
+    {
+      "id": 197,
+      "shared_concept": "an oven",
+      "relative_caption": "is zoomed in and there are an oven and cooktop burners over it instead of a stove",
+      "overlap": [
+        "oven"
+      ]
+    },
+    {
+      "id": 198,
+      "shared_concept": "an animal looking at itself in a mirror",
+      "relative_caption": "has a cat instead of a dog and the mirror is smaller and of a different shape",
+      "overlap": [
+        "mirror"
+      ]
+    },
+    {
+      "id": 203,
+      "shared_concept": "a fire truck seen as a whole",
+      "relative_caption": "is seen from the side, has the same color and the photo shows more sky in the background",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 217,
+      "shared_concept": "multiple wall-mounted urinals",
+      "relative_caption": "are two and are mounted on a white wall",
+      "overlap": [
+        "mounted",
+        "wall"
+      ]
+    },
+    {
+      "id": 223,
+      "shared_concept": "a person fixing a kite on the ground",
+      "relative_caption": "has two people fixing it and the photo is set outdoors",
+      "overlap": [
+        "fixing"
+      ]
+    },
+    {
+      "id": 232,
+      "shared_concept": "a child with a closed suitcase",
+      "relative_caption": "shows the person sitting on the suitcase",
+      "overlap": [
+        "suitcase"
+      ]
+    },
+    {
+      "id": 235,
+      "shared_concept": "two people posing for a picture in front of a truck",
+      "relative_caption": "shows the same number of people and two dogs",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 238,
+      "shared_concept": "a man wearing a tie seen from the front",
+      "relative_caption": "is shot from the same angle and the man is wearing a t-shirt instead of a shirt",
+      "overlap": [
+        "man"
+      ]
+    },
+    {
+      "id": 244,
+      "shared_concept": "a person brushing his teeth taking a picture in the mirror",
+      "relative_caption": "is a woman and the teeth are visible",
+      "overlap": [
+        "teeth"
+      ]
+    },
+    {
+      "id": 246,
+      "shared_concept": "a luggage carousel in an airport seen from the side",
+      "relative_caption": "is taken from the same perspective and has people waiting for their luggage",
+      "overlap": [
+        "luggage"
+      ]
+    },
+    {
+      "id": 253,
+      "shared_concept": "a woman hugging a giant fake bear",
+      "relative_caption": "is shot outdoors and the bear is of a different color",
+      "overlap": [
+        "bear"
+      ]
+    },
+    {
+      "id": 259,
+      "shared_concept": "people sitting on the metro seen from the front",
+      "relative_caption": "is taken from the same perspective, has more people and nobody is wearing a mask",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 261,
+      "shared_concept": "a wood-fired pizza oven",
+      "relative_caption": "is seen up close, there is a pizza cooking and no people are visible",
+      "overlap": [
+        "pizza"
+      ]
+    },
+    {
+      "id": 273,
+      "shared_concept": "a specific dog",
+      "relative_caption": "has no people, is zoomed in and the dog is looking at the camera",
+      "overlap": [
+        "dog"
+      ]
+    },
+    {
+      "id": 282,
+      "shared_concept": "a person using a laptop",
+      "relative_caption": "shows only one person, has no walls and the background has a plain color and is less every day",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 288,
+      "shared_concept": "a person cooking in front of a kitchen counter",
+      "relative_caption": "is shot from the side and shows only one person",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 289,
+      "shared_concept": "people gathered in a living room",
+      "relative_caption": "has a bed and there are fewer people",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 307,
+      "shared_concept": "a person holding an umbrella under the rain in greyscale",
+      "relative_caption": "shows also a child under the umbrella",
+      "overlap": [
+        "umbrella"
+      ]
+    },
+    {
+      "id": 309,
+      "shared_concept": "a little girl holding an umbrella",
+      "relative_caption": "is pink and the girl is standing on the grass",
+      "overlap": [
+        "girl"
+      ]
+    },
+    {
+      "id": 316,
+      "shared_concept": "some food in the foreground in front of a keyboard",
+      "relative_caption": "has a keyboard instead of a laptop",
+      "overlap": [
+        "keyboard"
+      ]
+    },
+    {
+      "id": 319,
+      "shared_concept": "a small bird standing on the back of a chair",
+      "relative_caption": "has only one bird and the photo is shot in color",
+      "overlap": [
+        "bird"
+      ]
+    },
+    {
+      "id": 323,
+      "shared_concept": "a child playing tennis",
+      "relative_caption": "is hitting a ball helped by a tennis instructor",
+      "overlap": [
+        "tennis"
+      ]
+    },
+    {
+      "id": 325,
+      "shared_concept": "a teddy bear in the foreground",
+      "relative_caption": "replaces one teddy bear with a baby wearing a white onesie",
+      "overlap": [
+        "bear",
+        "teddy"
+      ]
+    },
+    {
+      "id": 341,
+      "shared_concept": "laptops on a table with no visible people",
+      "relative_caption": "has more of them and the table is square instead of round",
+      "overlap": [
+        "table"
+      ]
+    },
+    {
+      "id": 344,
+      "shared_concept": "a woman holding an umbrella while it is snowing",
+      "relative_caption": "is taken in the daytime and the woman is seen from the front",
+      "overlap": [
+        "woman"
+      ]
+    },
+    {
+      "id": 345,
+      "shared_concept": "a person pouring wine into a wine glass",
+      "relative_caption": "has red wine instead of white wine and shows no other people around",
+      "overlap": [
+        "wine"
+      ]
+    },
+    {
+      "id": 348,
+      "shared_concept": "a group of people with skis seen from the front",
+      "relative_caption": "has more people, they are younger and the photo is shot in color",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 373,
+      "shared_concept": "several animals shot with a 3D effect",
+      "relative_caption": "shows a different animal and the image has the same effect",
+      "overlap": [
+        "effect"
+      ]
+    },
+    {
+      "id": 374,
+      "shared_concept": "a person sitting at a desk with a laptop seen from above",
+      "relative_caption": "shows one notebook on the desk",
+      "overlap": [
+        "desk"
+      ]
+    },
+    {
+      "id": 376,
+      "shared_concept": "a person with multiple suitcases looking at the camera",
+      "relative_caption": "shows more people smiling at the camera",
+      "overlap": [
+        "camera"
+      ]
+    },
+    {
+      "id": 380,
+      "shared_concept": "a person lying on a surfboard seen from the front",
+      "relative_caption": "is shot from the same angle and has only one person",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 382,
+      "shared_concept": "people eating outdoors at dining tables with umbrellas",
+      "relative_caption": "is taken from a closer distance, has a mural in the background and the umbrellas have different colors",
+      "overlap": [
+        "umbrellas"
+      ]
+    },
+    {
+      "id": 390,
+      "shared_concept": "a work meeting around a rectangular table",
+      "relative_caption": "has no bottles of wine and there are a lot of laptops on the table",
+      "overlap": [
+        "table"
+      ]
+    },
+    {
+      "id": 391,
+      "shared_concept": "players playing American football",
+      "relative_caption": "is zoomed in, has more players dressed in a different color, shows two referees and no people in the background",
+      "overlap": [
+        "players"
+      ]
+    },
+    {
+      "id": 393,
+      "shared_concept": "a cat inside an appliance",
+      "relative_caption": "is inside a fridge instead of inside an oven",
+      "overlap": [
+        "inside"
+      ]
+    },
+    {
+      "id": 395,
+      "shared_concept": "a bottle with a wine glass next to it in the foreground",
+      "relative_caption": "has the glass half-filled with red wine instead of water",
+      "overlap": [
+        "glass",
+        "wine"
+      ]
+    },
+    {
+      "id": 401,
+      "shared_concept": "a toilet and a bathtub with curtains",
+      "relative_caption": "has the curtains closed",
+      "overlap": [
+        "curtains"
+      ]
+    },
+    {
+      "id": 404,
+      "shared_concept": "a dog with a frisbee in its mouth",
+      "relative_caption": "has a white frisbee and is set on sand",
+      "overlap": [
+        "frisbee"
+      ]
+    },
+    {
+      "id": 415,
+      "shared_concept": "a cow seen from the side",
+      "relative_caption": "is seen from the same angle and is in the middle of a road",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 420,
+      "shared_concept": "a person sitting under an umbrella fishing in a river",
+      "relative_caption": "has only one person and is taken from a farther distance",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 423,
+      "shared_concept": "a plushy toy seen from the front",
+      "relative_caption": "is placed on a laptop instead of inside a book and is seen from the same angle",
+      "overlap": [
+        "seen"
+      ]
+    },
+    {
+      "id": 432,
+      "shared_concept": "a person on a bench using a laptop",
+      "relative_caption": "has only one person and shows a bag next to them",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 435,
+      "shared_concept": "a person using a banana as a pretend phone",
+      "relative_caption": "is a half-length portrait and the person is facing the camera",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 444,
+      "shared_concept": "a circular table with a plate and a bird on it",
+      "relative_caption": "has a table of the same shape and the plate is empty",
+      "overlap": [
+        "plate",
+        "table"
+      ]
+    },
+    {
+      "id": 446,
+      "shared_concept": "a man sitting on a bench",
+      "relative_caption": "is shot from a different angle and the man has several tattoos",
+      "overlap": [
+        "man"
+      ]
+    },
+    {
+      "id": 453,
+      "shared_concept": "two women on a bench seen from behind",
+      "relative_caption": "is in color and both women have long dark hair",
+      "overlap": [
+        "women"
+      ]
+    },
+    {
+      "id": 455,
+      "shared_concept": "people working at a picnic table outdoors",
+      "relative_caption": "has only one table and is zoomed in",
+      "overlap": [
+        "table"
+      ]
+    },
+    {
+      "id": 468,
+      "shared_concept": "three people playing the Wii",
+      "relative_caption": "has the same number of people and shows a steering wheel controller",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 473,
+      "shared_concept": "a dog next to a fire hydrant",
+      "relative_caption": "shows one more dog",
+      "overlap": [
+        "dog"
+      ]
+    },
+    {
+      "id": 476,
+      "shared_concept": "an open box of sweets",
+      "relative_caption": "has a donut with chocolate glaze and no sprinkles and drizzle, has no people and the focus is on the box",
+      "overlap": [
+        "box"
+      ]
+    },
+    {
+      "id": 479,
+      "shared_concept": "a famous monument",
+      "relative_caption": "is a famous arc and the photo is shot in Paris",
+      "overlap": [
+        "famous"
+      ]
+    },
+    {
+      "id": 482,
+      "shared_concept": "an animal on an armchair",
+      "relative_caption": "has a footstool in front of it and the animal is a dog",
+      "overlap": [
+        "animal"
+      ]
+    },
+    {
+      "id": 486,
+      "shared_concept": "a toilet next to a bathtub of the same color",
+      "relative_caption": "has a different color",
+      "overlap": [
+        "color"
+      ]
+    },
+    {
+      "id": 492,
+      "shared_concept": "a pink donut next to a depiction of a Simpsons character",
+      "relative_caption": "has a donut of the same color and a different character from the same franchise",
+      "overlap": [
+        "character",
+        "donut"
+      ]
+    },
+    {
+      "id": 497,
+      "shared_concept": "a person on a motor-scooter seen from the back",
+      "relative_caption": "shows only one person with no backpack and there is a more rural background",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 499,
+      "shared_concept": "multiple clocks on a wall",
+      "relative_caption": "shows a person in the foreground and the wall is brighter",
+      "overlap": [
+        "wall"
+      ]
+    },
+    {
+      "id": 506,
+      "shared_concept": "a living room with a full-wall window",
+      "relative_caption": "has an armchair and the window spans two walls",
+      "overlap": [
+        "window"
+      ]
+    },
+    {
+      "id": 510,
+      "shared_concept": "people dressed in uniforms cutting a cake",
+      "relative_caption": "has one more person in the foreground and fewer people in the background",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 518,
+      "shared_concept": "multiple animals grazing seen from a distance",
+      "relative_caption": "has cows instead of sheep, has some clouds in the background and is shot from a similar distance",
+      "overlap": [
+        "distance"
+      ]
+    },
+    {
+      "id": 521,
+      "shared_concept": "the inside of a home oven",
+      "relative_caption": "has a chicken inside instead of two pizzas",
+      "overlap": [
+        "inside"
+      ]
+    },
+    {
+      "id": 522,
+      "shared_concept": "a person seen from behind holding a colored umbrella",
+      "relative_caption": "has the sea in the background and there is one more person in the photo",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 525,
+      "shared_concept": "a red and white fire hydrant next to a dog",
+      "relative_caption": "has the same color and the dog is smaller",
+      "overlap": [
+        "dog"
+      ]
+    },
+    {
+      "id": 526,
+      "shared_concept": "a grown man holding a big teddy bear seen from the front",
+      "relative_caption": "wears a tie and the teddy bear is brown",
+      "overlap": [
+        "bear",
+        "teddy"
+      ]
+    },
+    {
+      "id": 527,
+      "shared_concept": "a man tennis player with black pants who is serving",
+      "relative_caption": "is taken from a different angle, has a white shirt and similar pants",
+      "overlap": [
+        "pants"
+      ]
+    },
+    {
+      "id": 531,
+      "shared_concept": "a person in the foreground biting a donut with a glaze",
+      "relative_caption": "is shot from the same angle and the glaze is white",
+      "overlap": [
+        "glaze"
+      ]
+    },
+    {
+      "id": 532,
+      "shared_concept": "a slice of cake on a plate",
+      "relative_caption": "is yellow and is on a white plate",
+      "overlap": [
+        "plate"
+      ]
+    },
+    {
+      "id": 535,
+      "shared_concept": "a person holding an umbrella seen from behind in greyscale",
+      "relative_caption": "is shot in completely different scenery and there are two people under the umbrella",
+      "overlap": [
+        "umbrella"
+      ]
+    },
+    {
+      "id": 551,
+      "shared_concept": "people sitting on an elephant",
+      "relative_caption": "has more people on it and no umbrellas",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 554,
+      "shared_concept": "people standing and drinking in a kitchen at a party",
+      "relative_caption": "shows more people and a brighter background",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 555,
+      "shared_concept": "people next to a big teddy bear",
+      "relative_caption": "shows three people and is zoomed in",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 558,
+      "shared_concept": "a person holding an umbrella in the snow",
+      "relative_caption": "shows only one person and is walking away from the camera",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 560,
+      "shared_concept": "a XO laptop in the foreground",
+      "relative_caption": "is on a desk with a silver laptop next to it",
+      "overlap": [
+        "laptop"
+      ]
+    },
+    {
+      "id": 562,
+      "shared_concept": "a man seated talking on the phone in greyscale",
+      "relative_caption": "is seated on a bench",
+      "overlap": [
+        "seated"
+      ]
+    },
+    {
+      "id": 565,
+      "shared_concept": "a desk with multiple computers in front of a window",
+      "relative_caption": "shows a city skyline visible through the window",
+      "overlap": [
+        "window"
+      ]
+    },
+    {
+      "id": 567,
+      "shared_concept": "a cat next to a pair of shoes",
+      "relative_caption": "has boots instead of ballet flat shoes",
+      "overlap": [
+        "shoes"
+      ]
+    },
+    {
+      "id": 576,
+      "shared_concept": "people playing the Wii",
+      "relative_caption": "are playing on a projection screen instead of a TV",
+      "overlap": [
+        "playing"
+      ]
+    },
+    {
+      "id": 577,
+      "shared_concept": "a bear",
+      "relative_caption": "has one more bear and a snowy background",
+      "overlap": [
+        "bear"
+      ]
+    },
+    {
+      "id": 578,
+      "shared_concept": "a sink with a mirror occupying the whole wall",
+      "relative_caption": "shows two sinks and there is bigger mirror",
+      "overlap": [
+        "mirror"
+      ]
+    },
+    {
+      "id": 579,
+      "shared_concept": "a person taking a mirror selfie behind a woman who is brushing her teeth",
+      "relative_caption": "has a man taking the photo instead of a woman",
+      "overlap": [
+        "taking",
+        "woman"
+      ]
+    },
+    {
+      "id": 584,
+      "shared_concept": "a woman in a kitchen showing food to the camera",
+      "relative_caption": "shows an older woman",
+      "overlap": [
+        "woman"
+      ]
+    },
+    {
+      "id": 589,
+      "shared_concept": "a person holding the door of a refrigerator",
+      "relative_caption": "is half-closed, the photo has only one person and is zoomed out",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 590,
+      "shared_concept": "a teacher in front of a projection screen",
+      "relative_caption": "is pointing to the screen and is not facing the camera",
+      "overlap": [
+        "screen"
+      ]
+    },
+    {
+      "id": 592,
+      "shared_concept": "a cat on a bench",
+      "relative_caption": "has only one black cat facing the camera",
+      "overlap": [
+        "cat"
+      ]
+    },
+    {
+      "id": 593,
+      "shared_concept": "a TV in a living room",
+      "relative_caption": "shows the whole room and the room has a corner window",
+      "overlap": [
+        "room"
+      ]
+    },
+    {
+      "id": 597,
+      "shared_concept": "tables with umbrellas of the same color",
+      "relative_caption": "have a different color and the photo has trees in the background",
+      "overlap": [
+        "color"
+      ]
+    },
+    {
+      "id": 607,
+      "shared_concept": "two chairs and a bench in front of a house",
+      "relative_caption": "has red chairs instead of white ones, there is no windows and the photo is taken from the same angle",
+      "overlap": [
+        "chairs"
+      ]
+    },
+    {
+      "id": 621,
+      "shared_concept": "food on cookware on cooktop burners",
+      "relative_caption": "shows a pizza instead of other food",
+      "overlap": [
+        "food"
+      ]
+    },
+    {
+      "id": 624,
+      "shared_concept": "a street with a red traffic light",
+      "relative_caption": "has a rainbow in the background and the traffic light has the same color",
+      "overlap": [
+        "light",
+        "traffic"
+      ]
+    },
+    {
+      "id": 651,
+      "shared_concept": "a dog jumping to catch a frisbee next to a person",
+      "relative_caption": "has a red frisbee in its mouth",
+      "overlap": [
+        "frisbee"
+      ]
+    },
+    {
+      "id": 656,
+      "shared_concept": "a person in the foreground holding a plate with hot dogs outdoors",
+      "relative_caption": "is older, is bringing more hot dogs and the photo is shot from the same angle",
+      "overlap": [
+        "dogs",
+        "hot"
+      ]
+    },
+    {
+      "id": 672,
+      "shared_concept": "a green and white bus",
+      "relative_caption": "has one double-decker bus of the same color",
+      "overlap": [
+        "bus"
+      ]
+    },
+    {
+      "id": 673,
+      "shared_concept": "people going on skateboards on a road",
+      "relative_caption": "shows more people and a cloudy sky in the background",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 686,
+      "shared_concept": "a person on a snowboard rail",
+      "relative_caption": "is taken from a closer distance, shows a snowboard instead of skis and there are no people in the background",
+      "overlap": [
+        "snowboard"
+      ]
+    },
+    {
+      "id": 694,
+      "shared_concept": "a person using a laptop",
+      "relative_caption": "is on a couch and using a mouse",
+      "overlap": [
+        "using"
+      ]
+    },
+    {
+      "id": 706,
+      "shared_concept": "a professional woman tennis player hitting the ball",
+      "relative_caption": "is hitting a forehand and she wears a black cap",
+      "overlap": [
+        "hitting"
+      ]
+    },
+    {
+      "id": 711,
+      "shared_concept": "a skier making a turn around a red gate",
+      "relative_caption": "is a professional skier and the track is bordered in blue",
+      "overlap": [
+        "skier"
+      ]
+    },
+    {
+      "id": 718,
+      "shared_concept": "two amateur tennis players playing a double",
+      "relative_caption": "is shot from the same angle and both players are women",
+      "overlap": [
+        "players"
+      ]
+    },
+    {
+      "id": 722,
+      "shared_concept": "a kitchen sink with a window behind it",
+      "relative_caption": "is shot in color and the sink is black",
+      "overlap": [
+        "sink"
+      ]
+    },
+    {
+      "id": 724,
+      "shared_concept": "a teddy bear on a bed",
+      "relative_caption": "shows more teddy bears",
+      "overlap": [
+        "teddy"
+      ]
+    },
+    {
+      "id": 727,
+      "shared_concept": "a fruit connected to wires",
+      "relative_caption": "shows a different fruit and has a glass of water",
+      "overlap": [
+        "fruit"
+      ]
+    },
+    {
+      "id": 734,
+      "shared_concept": "an abandoned microwave oven",
+      "relative_caption": "is in a worse condition and has no microwave door",
+      "overlap": [
+        "microwave"
+      ]
+    },
+    {
+      "id": 736,
+      "shared_concept": "a person holding a surfboard under their arm standing in the shallow water",
+      "relative_caption": "wears a black wetsuit and the surfboard has a different color",
+      "overlap": [
+        "surfboard"
+      ]
+    },
+    {
+      "id": 746,
+      "shared_concept": "a silhouette of an animal",
+      "relative_caption": "has a different animal and is set on a beach",
+      "overlap": [
+        "animal"
+      ]
+    },
+    {
+      "id": 749,
+      "shared_concept": "an umbrella next to chairs",
+      "relative_caption": "shows beach chairs instead of chairs and is set next to a pool",
+      "overlap": [
+        "chairs"
+      ]
+    },
+    {
+      "id": 750,
+      "shared_concept": "thatched umbrellas with the sea in the background",
+      "relative_caption": "is taken from the height of the sea",
+      "overlap": [
+        "sea"
+      ]
+    },
+    {
+      "id": 758,
+      "shared_concept": "people cutting a ribbon at an inauguration",
+      "relative_caption": "is of a different color and the photo shows fewer people in the foreground",
+      "overlap": [
+        "people"
+      ]
+    },
+    {
+      "id": 759,
+      "shared_concept": "a woman standing in front of an airplane",
+      "relative_caption": "is set on the grass and the woman dressed in a different color",
+      "overlap": [
+        "woman"
+      ]
+    },
+    {
+      "id": 760,
+      "shared_concept": "a doughnut cake with a missing part on a plate",
+      "relative_caption": "has the same shape and the plate has a different color",
+      "overlap": [
+        "plate"
+      ]
+    },
+    {
+      "id": 761,
+      "shared_concept": "a plate with food seen from above",
+      "relative_caption": "has a wooden background and the plate is white",
+      "overlap": [
+        "plate"
+      ]
+    },
+    {
+      "id": 762,
+      "shared_concept": "a circular close-up stop sign",
+      "relative_caption": "has a circular shape and the photo is taken from the same angle",
+      "overlap": [
+        "circular"
+      ]
+    },
+    {
+      "id": 764,
+      "shared_concept": "a close-up man whose face is not shown who is wearing a white shirt and a tie",
+      "relative_caption": "is shot from the same angle and the tie is black",
+      "overlap": [
+        "tie"
+      ]
+    },
+    {
+      "id": 769,
+      "shared_concept": "multiple clocks attached to a wall",
+      "relative_caption": "has clocks of a non-standard shape and the wall are of a different color",
+      "overlap": [
+        "clocks",
+        "wall"
+      ]
+    },
+    {
+      "id": 772,
+      "shared_concept": "a person facing the camera taking a picture with a flip phone outdoors",
+      "relative_caption": "shows only one person and a brighter background",
+      "overlap": [
+        "person"
+      ]
+    },
+    {
+      "id": 774,
+      "shared_concept": "a man wearing a tie and a bowler hat",
+      "relative_caption": "is shot indoors and the man is looking at the camera",
+      "overlap": [
+        "man"
+      ]
+    },
+    {
+      "id": 797,
+      "shared_concept": "a group of people using laptops at a table",
+      "relative_caption": "has more people and the table is U-shaped",
+      "overlap": [
+        "people",
+        "table"
+      ]
+    },
+    {
+      "id": 799,
+      "shared_concept": "a person in a kitchen looking at the camera",
+      "relative_caption": "is a man and is doing dishes in the kitchen sink",
+      "overlap": [
+        "kitchen"
+      ]
+    }
+  ],
+  "missing_in_coco_info": [],
+  "near_duplicate_ref_target_gt92": [],
+  "near_duplicate_ref_any_gt_gt92": [],
+  "grayscale_images": [
+    {
+      "id": 128035,
+      "file_name": "000000128035.jpg",
+      "status": "ok",
+      "width": 640,
+      "height": 631,
+      "meta_width": 640,
+      "meta_height": 631,
+      "dim_match": true,
+      "mode": "L",
+      "file_size": 222558,
+      "role": "val"
+    },
+    {
+      "id": 245025,
+      "file_name": "000000245025.jpg",
+      "status": "ok",
+      "width": 640,
+      "height": 352,
+      "meta_width": 640,
+      "meta_height": 352,
+      "dim_match": true,
+      "mode": "L",
+      "file_size": 63601,
+      "role": "val"
+    },
+    {
+      "id": 485893,
+      "file_name": "000000485893.jpg",
+      "status": "ok",
+      "width": 540,
+      "height": 461,
+      "meta_width": 540,
+      "meta_height": 461,
+      "dim_match": true,
+      "mode": "L",
+      "file_size": 133357,
+      "role": "val"
+    }
+  ]
+}
