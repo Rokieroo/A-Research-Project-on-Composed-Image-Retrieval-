@@ -1,6 +1,6 @@
 # Tổng hợp Kết quả Thực nghiệm PinPoint & CIRR
 
-- **PinPoint**: 57 file JSON kết quả (56 dòng metrics trong `metrics_qaed5045a_pool_0efcc207.csv`, 1 file `branch_a_freeret_listwise__combined.json` chưa có dòng trong CSV).
+- **PinPoint**: 65 file JSON kết quả (62 dòng metrics trong `metrics_qaed5045a_pool_0efcc207.csv`, 3 file `branch_a_freeret_listwise__combined.json`, `v33_b45_40__reranked.json`, `v33_b50_45__reranked.json` chưa có dòng trong CSV).
 
 - **CIRR (Val)**: 21 file JSON kết quả (7 model × 3 mode: `combined`, `image_only`, `text_only`).
 
@@ -9,30 +9,30 @@
 
 | # | Model Family | Attempt | Mode | mAP@10 | mAP@10_noNeg | R@10 | R@50 | NegRecall@10 | P@10 |
 |---:|---|---|---|---|---|---:|---:|---:|---:|
-| 1 | `qwen7b_rerank` | `attempt_01__2026-12-01__w6-5_a1_M2-5_soft_bt_t1.5_b0.35_rw-augment_concat` | `reranked` | 0.3191 | 0.3455 | 0.3586 | 0.5442 | 0.1818 | 0.2717 |
-| 2 | `unified_mllm` | `attempt_03__2026-11-26__K0_l0.25_g0_const_concat` | `reranked` | 0.2678 | 0.2975 | 0.3329 | 0.5173 | 0.1833 | 0.2404 |
-| 3 | `qwen7b_rerank` | `attempt_01__2026-12-01__w6-5_a1_M2-5_soft_bt_t1.5_b0.35_rw-augment_concat` | `combined` | 0.2650 | 0.3081 | 0.3284 | 0.5442 | 0.2197 | 0.2386 |
-| 4 | `pl_rerank` | `attempt_01__2026-11-30__w6_a1_M2-5_soft_luce_t1.5_l0_concat` | `combined` | 0.2648 | 0.3076 | 0.3277 | 0.5450 | 0.2197 | 0.2379 |
-| 5 | `unified_mllm` | `attempt_01__2026-11-23__K0_l0_g0_off_avg` | `combined` | 0.2625 | 0.3058 | 0.3264 | 0.5367 | 0.2186 | 0.2353 |
-| 6 | `unified_mllm` | `attempt_01__2026-11-23__K0_l0_g0_off_avg` | `reranked` | 0.2625 | 0.3058 | 0.3264 | 0.5367 | 0.2186 | 0.2353 |
-| 7 | `mmret_mllm_s1` | `attempt_01__2026-11-09__baseline` | `combined` | 0.2622 | 0.3053 | 0.3268 | 0.5371 | 0.2186 | 0.2357 |
-| 8 | `pl_rerank` | `attempt_01__2026-11-30__w6_a1_M2-5_soft_luce_t1.5_l0_concat` | `reranked` | 0.2601 | 0.2920 | 0.3154 | 0.5450 | 0.2054 | 0.2335 |
-| 9 | `unified_mllm` | `attempt_03__2026-11-26__K0_l0.25_g0_const_concat` | `combined` | 0.2409 | 0.2717 | 0.3159 | 0.5173 | 0.1763 | 0.2283 |
-| 10 | `lmcir_v2` | `attempt_02__2026-11-16__parse_2165f4` | `final__reranked` | 0.2368 | 0.2633 | 0.3016 | 0.5203 | 0.1984 | 0.2309 |
-| 11 | `lmcir_v2` | `attempt_03__2026-11-17__parse_2165f4_chB` | `final__reranked` | 0.2169 | 0.2435 | 0.2810 | 0.5027 | 0.2086 | 0.2235 |
-| 12 | `lmcir_v2` | `attempt_02__2026-11-16__parse_2165f4` | `rrf__combined` | 0.2123 | 0.2508 | 0.2695 | 0.5203 | 0.2361 | 0.2173 |
-| 13 | `lmcir_v2` | `attempt_02__2026-11-16__parse_2165f4` | `rrf_neg__combined` | 0.2123 | 0.2508 | 0.2695 | 0.5203 | 0.2361 | 0.2173 |
-| 14 | `lmcir_v1_vit_l14` | `attempt_06__2026-11-09__caption_l0.3_critic` | `reranked` | 0.2120 | 0.2386 | 0.2590 | 0.4899 | 0.1851 | 0.2110 |
-| 15 | `lmcir_v2` | `attempt_03__2026-11-17__parse_2165f4_chB` | `chA__combined` | 0.2090 | 0.2576 | 0.2636 | 0.5125 | 0.2855 | 0.2136 |
-| 16 | `lmcir_v2` | `attempt_02__2026-11-16__parse_2165f4` | `chA__combined` | 0.2090 | 0.2576 | 0.2636 | 0.5125 | 0.2855 | 0.2136 |
-| 17 | `lmcir_v1_vit_l14` | `attempt_01__2026-11-09__caption_l0.0_none` | `combined` | 0.2032 | 0.2408 | 0.2556 | 0.4932 | 0.2201 | 0.2051 |
-| 18 | `lmcir_v1_vit_l14` | `attempt_06__2026-11-09__caption_l0.3_critic` | `combined` | 0.1969 | 0.2288 | 0.2481 | 0.4899 | 0.2116 | 0.2011 |
-| 19 | `lmcir_v1_vit_l14` | `attempt_05__2026-11-09__caption_l0.3_harris` | `combined` | 0.1969 | 0.2288 | 0.2481 | 0.4899 | 0.2116 | 0.2011 |
-| 20 | `lmcir_v1_vit_l14` | `attempt_02__2026-11-09__caption_l0.3_none` | `combined` | 0.1969 | 0.2288 | 0.2481 | 0.4899 | 0.2116 | 0.2011 |
+| 1 | `qwen7b_rerank` | `attempt_05__2026-12-01__v34_w6-5_a1_M2-5_soft_bt_t1.5_b0.35-0.45_rw-augment_decomp` | `reranked` | 0.3276 | 0.3540 | 0.3683 | 0.5473 | 0.1844 | 0.2776 |
+| 2 | `qwen7b_rerank` | `attempt_06__2026-12-01__v42_w6-5_jsd_cs_soft_bt_t1.5_b0.35-0.45_decomp` | `reranked` | 0.3219 | 0.3500 | 0.3635 | 0.5475 | 0.1810 | 0.2728 |
+| 3 | `qwen7b_rerank` | `attempt_01__2026-12-01__w6-5_a1_M2-5_soft_bt_t1.5_b0.35_rw-augment_concat` | `reranked` | 0.3191 | 0.3455 | 0.3586 | 0.5442 | 0.1818 | 0.2717 |
+| 4 | `qwen7b_rerank` | `attempt_02__2026-12-01__v33_w6-5_a1_M2-5_soft_bt_t1.5_b0.25-0.15_rw-augment_decomp` | `reranked` | 0.3079 | 0.3331 | 0.3565 | 0.5473 | 0.1797 | 0.2713 |
+| 5 | `qwen7b_rerank` | `attempt_02__2026-12-01__v33_w6-5_a1_M2-5_soft_bt_t1.5_b0.25-0.15_rw-augment_decomp` | `combined` | 0.2688 | 0.3136 | 0.3308 | 0.5473 | 0.2274 | 0.2430 |
+| 6 | `qwen7b_rerank` | `attempt_05__2026-12-01__v34_w6-5_a1_M2-5_soft_bt_t1.5_b0.35-0.45_rw-augment_decomp` | `combined` | 0.2688 | 0.3136 | 0.3308 | 0.5473 | 0.2274 | 0.2430 |
+| 7 | `unified_mllm` | `attempt_03__2026-11-26__K0_l0.25_g0_const_concat` | `reranked` | 0.2678 | 0.2975 | 0.3329 | 0.5173 | 0.1833 | 0.2404 |
+| 8 | `qwen7b_rerank` | `attempt_06__2026-12-01__v42_w6-5_jsd_cs_soft_bt_t1.5_b0.35-0.45_decomp` | `combined` | 0.2671 | 0.3127 | 0.3301 | 0.5475 | 0.2293 | 0.2423 |
+| 9 | `qwen7b_rerank` | `attempt_01__2026-12-01__w6-5_a1_M2-5_soft_bt_t1.5_b0.35_rw-augment_concat` | `combined` | 0.2650 | 0.3081 | 0.3284 | 0.5442 | 0.2197 | 0.2386 |
+| 10 | `pl_rerank` | `attempt_01__2026-11-30__w6_a1_M2-5_soft_luce_t1.5_l0_concat` | `combined` | 0.2648 | 0.3076 | 0.3277 | 0.5450 | 0.2197 | 0.2379 |
+| 11 | `unified_mllm` | `attempt_01__2026-11-23__K0_l0_g0_off_avg` | `combined` | 0.2625 | 0.3058 | 0.3264 | 0.5367 | 0.2186 | 0.2353 |
+| 12 | `unified_mllm` | `attempt_01__2026-11-23__K0_l0_g0_off_avg` | `reranked` | 0.2625 | 0.3058 | 0.3264 | 0.5367 | 0.2186 | 0.2353 |
+| 13 | `mmret_mllm_s1` | `attempt_01__2026-11-09__baseline` | `combined` | 0.2622 | 0.3053 | 0.3268 | 0.5371 | 0.2186 | 0.2357 |
+| 14 | `pl_rerank` | `attempt_01__2026-11-30__w6_a1_M2-5_soft_luce_t1.5_l0_concat` | `reranked` | 0.2601 | 0.2920 | 0.3154 | 0.5450 | 0.2054 | 0.2335 |
+| 15 | `unified_mllm` | `attempt_03__2026-11-26__K0_l0.25_g0_const_concat` | `combined` | 0.2409 | 0.2717 | 0.3159 | 0.5173 | 0.1763 | 0.2283 |
+| 16 | `lmcir_v2` | `attempt_02__2026-11-16__parse_2165f4` | `final__reranked` | 0.2368 | 0.2633 | 0.3016 | 0.5203 | 0.1984 | 0.2309 |
+| 17 | `lmcir_v2` | `attempt_03__2026-11-17__parse_2165f4_chB` | `final__reranked` | 0.2169 | 0.2435 | 0.2810 | 0.5027 | 0.2086 | 0.2235 |
+| 18 | `lmcir_v2` | `attempt_02__2026-11-16__parse_2165f4` | `rrf__combined` | 0.2123 | 0.2508 | 0.2695 | 0.5203 | 0.2361 | 0.2173 |
+| 19 | `lmcir_v2` | `attempt_02__2026-11-16__parse_2165f4` | `rrf_neg__combined` | 0.2123 | 0.2508 | 0.2695 | 0.5203 | 0.2361 | 0.2173 |
+| 20 | `lmcir_v1_vit_l14` | `attempt_06__2026-11-09__caption_l0.3_critic` | `reranked` | 0.2120 | 0.2386 | 0.2590 | 0.4899 | 0.1851 | 0.2110 |
 
 ### Ghi chú theo nhóm Attempt trên PinPoint
 
-- **`qwen7b_rerank`** (2 runs): cao nhất `mAP@10 = 0.3191` tại `attempt_01__2026-12-01__w6-5_a1_M2-5_soft_bt_t1.5_b0.35_rw-augment_concat/reranked` (`R@10 = 0.3586`, `NegRecall@10 = 0.1818`).
+- **`qwen7b_rerank`** (8 runs): cao nhất `mAP@10 = 0.3276` tại `attempt_05__2026-12-01__v34_w6-5_a1_M2-5_soft_bt_t1.5_b0.35-0.45_rw-augment_decomp/reranked` (`R@10 = 0.3683`, `NegRecall@10 = 0.1844`).
 - **`pl_rerank`** (2 runs): cao nhất `mAP@10 = 0.2648` tại `attempt_01__2026-11-30__w6_a1_M2-5_soft_luce_t1.5_l0_concat/combined` (`R@10 = 0.3277`, `NegRecall@10 = 0.2197`).
 - **`unified_mllm`** (6 runs): cao nhất `mAP@10 = 0.2678` tại `attempt_03__2026-11-26__K0_l0.25_g0_const_concat/reranked` (`R@10 = 0.3329`, `NegRecall@10 = 0.1833`).
 - **`mmret_mllm_s1`** (3 runs): cao nhất `mAP@10 = 0.2622` tại `attempt_01__2026-11-09__baseline/combined` (`R@10 = 0.3268`, `NegRecall@10 = 0.2186`).
