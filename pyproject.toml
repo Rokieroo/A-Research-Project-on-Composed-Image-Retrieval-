@@ -1,6 +1,17 @@
 [tool.ruff]
 line-length = 120
 target-version = "py310"
+# Exclude Markdown docs/reports, archived experiment notebooks, and one-off
+# CIRR/CIRCO taxonomy audit scripts preserved as a historical chronicle.
+extend-exclude = [
+    "*.md",
+    "notebooks",
+    "scripts/circo_audit_scripts",
+    "scripts/analyze_cirr_dataset.py",
+    "scripts/build_cirr_html.py",
+    "scripts/download_cirr.py",
+    "scripts/generate_cirr_charts.py",
+]
 
 [tool.ruff.lint]
 # pycodestyle errors, pyflakes, import sorting
