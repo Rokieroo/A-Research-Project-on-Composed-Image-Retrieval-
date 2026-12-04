@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 610" width="100%" height="auto" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="610" rx="14" fill="#f8fafc"/>
+
+  <!-- Header Band -->
+  <rect x="18" y="14" width="1144" height="54" rx="10" fill="#0f172a"/>
+  <text x="36" y="38" fill="#ffffff" font-size="16" font-weight="800">SC203 PinPoint CIR Pipeline — Stage-0 Confidence Routing, Stage-2 Debiased Reranker &amp; Tail Shrinkage</text>
+  <text x="36" y="57" fill="#cbd5e1" font-size="12">All metrics reported on PinPoint HELD (n = 150) &amp; ALL (n = 272) · Gallery Pool = 7,424 · Zero-Shot + Training-Free Post-Fusion</text>
+
+  <!-- Band 1: Input & Gallery DB -->
+  <rect x="20" y="92" width="175" height="170" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="107" y="116" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">INPUT &amp; QUERY</text>
+  <rect x="34" y="130" width="147" height="52" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="107" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Reference Image(s)</text>
+  <text x="107" y="168" text-anchor="middle" font-size="11" fill="#3b82f6">1-img (223) / 2-img (49)</text>
+  <rect x="34" y="192" width="147" height="54" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="107" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Modification Text</text>
+  <text x="107" y="231" text-anchor="middle" font-size="10.5" fill="#475569">Instruction t_q + Refs</text>
+
+  <rect x="20" y="286" width="175" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="107" y="310" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">OFFLINE GALLERY DB</text>
+  <rect x="34" y="322" width="147" height="44" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <text x="107" y="341" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Encoder [E] -&gt; Vectors G</text>
+  <text x="107" y="357" text-anchor="middle" font-size="10.5" fill="#64748b">7,424 gallery chunks</text>
+
+  <!-- Top Track: Stage 1 Retriever -->
+  <rect x="235" y="92" width="240" height="170" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#sh)"/>
+  <rect x="235" y="92" width="240" height="28" rx="10" fill="#2563eb"/>
+  <text x="355" y="111" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">STAGE 1: JOINT RETRIEVER</text>
+  <text x="355" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">MMRet-MLLM-S1 (BGE-VL)</text>
+  <text x="355" y="159" text-anchor="middle" font-size="11" fill="#475569">+ 2-Img Decomposition (decomp)</text>
+  <text x="355" y="177" text-anchor="middle" font-size="11" fill="#475569">+ FAISS Top-K (K = 30 / 50)</text>
+  <rect x="251" y="192" width="208" height="56" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="355" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">HELD: 0.3001 -&gt; 0.3120 (decomp)</text>
+  <text x="355" y="227" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Oracle Top-30 Ceiling: 0.5474</text>
+  <text x="355" y="241" text-anchor="middle" font-size="10" fill="#64748b">Output: Shortlist + scores r_S1</text>
+
+  <!-- Stage 2 Reranker Box -->
+  <rect x="515" y="92" width="265" height="232" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2" filter="url(#sh)"/>
+  <rect x="515" y="92" width="265" height="28" rx="10" fill="#1e40af"/>
+  <text x="647" y="111" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">STAGE 2: DEBIASED LISTWISE RERANK</text>
+  <rect x="531" y="132" width="233" height="52" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="647" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Anchored Sliding Window (w=6/5, a=1)</text>
+  <text x="647" y="170" text-anchor="middle" font-size="10.5" fill="#475569">Cyclic Derangements (M=2..5) · JSD Gate</text>
+
+  <rect x="531" y="194" width="233" height="56" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="647" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Qwen2.5-VL-7B (Native Multi-Img)</text>
+  <text x="647" y="230" text-anchor="middle" font-size="10.5" fill="#334155">1-Step A..F Logits -&gt; Convex Soft-BT MAP</text>
+  <text x="647" y="244" text-anchor="middle" font-size="10" fill="#475569">Residual fusion + CopyPen -&gt; s_S2</text>
+
+  <rect x="531" y="260" width="233" height="50" rx="7" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="647" y="280" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">V3.4: 0.3853 | V4.2: 0.3853</text>
+  <text x="647" y="298" text-anchor="middle" font-size="10.5" fill="#1e40af">V3.4 wins Swap · V4.2 wins Context Fit</text>
+
+  <!-- Bottom Track: Stage 0 VLM Input Analyzer & Confidence -->
+  <rect x="235" y="388" width="545" height="196" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#sh)"/>
+  <rect x="235" y="388" width="545" height="28" rx="10" fill="#0d9488"/>
+  <text x="507" y="407" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">STAGE 0 (PARALLEL INPUT BRANCH): VLM CONTEXT ANALYSIS &amp; CONFIDENCE</text>
+
+  <rect x="251" y="428" width="248" height="140" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="375" y="448" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">Current V4.2 JSON Prompt (Audited Gap)</text>
+  <text x="263" y="468" font-size="10.5" fill="#881337">• 61/102 Context Fit collapsed into "edit"</text>
+  <text x="263" y="486" font-size="10.5" fill="#881337">• 6/6 Negation mislabeled as "edit"</text>
+  <text x="263" y="504" font-size="10.5" fill="#881337">• Verbalized p_ref_trap missed 93.3% Swap</text>
+  <text x="263" y="522" font-size="10.5" fill="#881337">• 2-img leaked Ref object names</text>
+  <text x="263" y="544" font-size="10.5" font-weight="700" fill="#be123c">-&gt; Still yields useful modified_query!</text>
+
+  <rect x="515" y="428" width="249" height="140" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="639" y="448" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">Proposed 1-Token VLM Logit Head (A..E)</text>
+  <text x="527" y="468" font-size="10.5" fill="#134e4a">• Single forward pass (~0.1s/query)</text>
+  <text x="527" y="486" font-size="10.5" fill="#134e4a">• Logits z_q = [A:Edit, B:Add, C:Remove,</text>
+  <text x="527" y="502" font-size="10.5" fill="#134e4a">  D:CtxTransfer, E:Complement] - bias b</text>
+  <text x="527" y="522" font-size="10.5" font-weight="700" fill="#0f766e">• Soft probs c_q = softmax(z_q / tau)</text>
+  <text x="527" y="542" font-size="10.5" font-weight="700" fill="#0f766e">• Calibrated uncertainty H(c_q) in [0,1]</text>
+
+  <!-- Right Track: Tail Router / Filter & Shrinkage -->
+  <rect x="815" y="92" width="185" height="398" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
+  <rect x="815" y="92" width="185" height="28" rx="10" fill="#15803d"/>
+  <text x="907" y="111" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">TAIL ROUTER &amp; FILTER</text>
+
+  <rect x="827" y="132" width="161" height="92" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="907" y="151" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">Phase 1: Hard if-else</text>
+  <text x="907" y="168" text-anchor="middle" font-size="10.5" fill="#7f1d1d">(Unregularized Ceiling Test)</text>
+  <text x="907" y="187" text-anchor="middle" font-size="10.5" fill="#991b1b">Overfits small TUNE slices</text>
+  <text x="907" y="207" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">HELD: 0.3521 (-0.0333)</text>
+
+  <rect x="827" y="236" width="161" height="162" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="907" y="255" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Phase 2: Shrinkage Tail</text>
+  <text x="907" y="273" text-anchor="middle" font-size="10" fill="#14532d">Anchor prior: 0.75 V3.4 + 0.25 V4.2</text>
+  <text x="907" y="290" text-anchor="middle" font-size="10" fill="#14532d">w_q = lam*w_cat + (1-lam)*w_glob</text>
+  <text x="907" y="307" text-anchor="middle" font-size="10" fill="#14532d">or Soft Prior c_q(Edit vs Ctx)</text>
+  <text x="907" y="325" text-anchor="middle" font-size="10" fill="#14532d">+ CopyPen &amp; Neg Filter</text>
+  <text x="907" y="350" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">S1c HELD: 0.3893</text>
+  <text x="907" y="368" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">S6 TaxPrior: 0.3883</text>
+  <text x="907" y="385" text-anchor="middle" font-size="10" fill="#475569">ALL 272: 0.3314 (+0.0677)</text>
+
+  <rect x="827" y="410" width="161" height="64" rx="7" fill="#0f172a"/>
+  <text x="907" y="435" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Final Top-10 Output</text>
+  <text x="907" y="455" text-anchor="middle" font-size="10.5" fill="#94a3b8">Reranked + Filtered List</text>
+
+  <!-- Far Right: Per-Category Evaluation -->
+  <rect x="1028" y="92" width="134" height="398" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5" filter="url(#sh)"/>
+  <rect x="1028" y="92" width="134" height="28" rx="10" fill="#334155"/>
+  <text x="1095" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">CATEGORY EVAL</text>
+
+  <rect x="1038" y="132" width="114" height="50" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="1095" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Swap (n=62)</text>
+  <text x="1095" y="170" text-anchor="middle" font-size="11" fill="#1d4ed8">V3.4: 0.4931</text>
+
+  <rect x="1038" y="190" width="114" height="50" rx="6" fill="#ecfeff" stroke="#67e8f9"/>
+  <text x="1095" y="210" text-anchor="middle" font-size="11" font-weight="800" fill="#155e75">Context Fit (53)</text>
+  <text x="1095" y="228" text-anchor="middle" font-size="11" fill="#0e7490">V4.2: 0.4388</text>
+
+  <rect x="1038" y="248" width="114" height="50" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="1095" y="268" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Complement (5)</text>
+  <text x="1095" y="286" text-anchor="middle" font-size="11" fill="#15803d">S1c: 0.4501</text>
+
+  <rect x="1038" y="306" width="114" height="54" rx="6" fill="#fefce8" stroke="#fde047"/>
+  <text x="1095" y="325" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">Composition (26)</text>
+  <text x="1095" y="342" text-anchor="middle" font-size="10.5" fill="#a16207">0.0961 (2-img fix)</text>
+
+  <rect x="1038" y="368" width="114" height="50" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="1095" y="388" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">Negation (6*)</text>
+  <text x="1095" y="406" text-anchor="middle" font-size="10.5" fill="#be123c">TUNE-only (6)</text>
+
+  <rect x="1038" y="426" width="114" height="50" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="1095" y="446" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Explore (4)</text>
+  <text x="1095" y="464" text-anchor="middle" font-size="10.5" fill="#64748b">Outlier (R@30=0)</text>
+
+  <!-- Arrows -->
+  <line x1="195" y1="168" x2="233" y2="168" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 107 286 L 107 272 L 310 272 L 310 264" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="475" y1="175" x2="513" y2="175" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <!-- Stage 1 skip connection r_S1 to Tail -->
+  <path d="M 475 112 L 495 112 L 495 76 L 907 76 L 907 90" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-blue)"/>
+  <text x="690" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">Stage-1 prior scores r_S1 (Top-30)</text>
+
+  <!-- Input -> Stage 0 Bottom Track -->
+  <path d="M 181 236 L 210 236 L 210 486 L 233 486" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Stage 0 -> Stage 2 & Tail -->
+  <line x1="647" y1="388" x2="647" y2="326" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <path d="M 780 486 L 907 486 L 907 492" fill="none" stroke="#0d9488" stroke-width="2"/>
+  <path d="M 780 454 L 800 454 L 800 315 L 813 315" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="792" y="384" text-anchor="middle" font-size="10" font-weight="700" fill="#0d9488" transform="rotate(-90 792 384)">c_q &amp; H(c_q)</text>
+
+  <!-- Stage 2 -> Tail -->
+  <line x1="780" y1="220" x2="813" y2="220" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <!-- Tail -> Category Eval -->
+  <line x1="1000" y1="286" x2="1026" y2="286" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+</svg>

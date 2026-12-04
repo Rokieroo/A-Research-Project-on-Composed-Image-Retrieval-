@@ -1,0 +1,7 @@
+official_category,n_total,ref1_in_neg_pct,p_ref_trap_gt0_pct,p_cat_shift_gt0_pct,v42_add,v42_complement,v42_context_transfer,v42_edit,v42_multi_image,v42_remove,v42_swap,v42_transform
+Swap,105,81.9,6.7,1.0,3,6,0,84,0,3,9,0
+Context Fit,102,31.4,24.5,22.5,15,6,16,61,0,1,2,1
+Composition,49,100.0,100.0,0.0,0,0,0,0,49,0,0,0
+Complement,6,33.3,50.0,16.7,2,1,0,2,0,1,0,0
+Negation,6,100.0,0.0,0.0,0,0,0,6,0,0,0,0
+Explore,4,100.0,0.0,0.0,3,0,0,1,0,0,0,0
