@@ -1,0 +1,309 @@
+{
+  "note": "All rules tuned strictly on TUNE (122 queries); evaluated on HELD (150 queries).",
+  "global_v34": {
+    "alpha_s1": 0.15,
+    "kappa": 0.0,
+    "tune_gain": 0.0031
+  },
+  "global_v42": {
+    "alpha_s1": 0.3,
+    "kappa": 0.0,
+    "tune_gain": 0.0013
+  },
+  "global_3way": {
+    "w_v34": 0.75,
+    "w_v42": 0.25,
+    "w_s1": 0.0,
+    "kappa": 0.0
+  },
+  "ifelse_v42_qtype_on_v34": {
+    "add": {
+      "alpha_s1": 0.15,
+      "kappa": 0.0,
+      "tune_n": 11,
+      "tune_gain": 0.0026,
+      "fallback": false
+    },
+    "complement": {
+      "alpha_s1": 0.3,
+      "kappa": 0.0,
+      "tune_n": 5,
+      "tune_gain": 0.0024,
+      "fallback": false
+    },
+    "context_transfer": {
+      "alpha_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 8,
+      "tune_gain": 0.0,
+      "fallback": false
+    },
+    "edit": {
+      "alpha_s1": 0.15,
+      "kappa": 0.0,
+      "tune_n": 64,
+      "tune_gain": 0.0065,
+      "fallback": false
+    },
+    "multi_image": {
+      "alpha_s1": 0.5,
+      "kappa": 0.0,
+      "tune_n": 23,
+      "tune_gain": 0.0036,
+      "fallback": false
+    },
+    "remove": {
+      "alpha_s1": 1.0,
+      "kappa": 0.0,
+      "tune_n": 2,
+      "tune_gain": 0.1273,
+      "fallback": false
+    },
+    "swap": {
+      "alpha_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 8,
+      "tune_gain": 0.0,
+      "fallback": false
+    },
+    "transform": {
+      "alpha_s1": 0.15,
+      "kappa": 0.0,
+      "tune_n": 1,
+      "tune_gain": 0.0,
+      "fallback": true
+    }
+  },
+  "ifelse_v42_qtype_on_v42": {
+    "add": {
+      "alpha_s1": 0.3,
+      "kappa": 0.0,
+      "tune_n": 11,
+      "tune_gain": 0.0184,
+      "fallback": false
+    },
+    "complement": {
+      "alpha_s1": 0.5,
+      "kappa": 0.0,
+      "tune_n": 5,
+      "tune_gain": 0.0051,
+      "fallback": false
+    },
+    "context_transfer": {
+      "alpha_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 8,
+      "tune_gain": 0.0,
+      "fallback": false
+    },
+    "edit": {
+      "alpha_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 64,
+      "tune_gain": 0.0,
+      "fallback": false
+    },
+    "multi_image": {
+      "alpha_s1": 0.3,
+      "kappa": 0.0,
+      "tune_n": 23,
+      "tune_gain": 0.0011,
+      "fallback": false
+    },
+    "remove": {
+      "alpha_s1": 1.0,
+      "kappa": 0.0,
+      "tune_n": 2,
+      "tune_gain": 0.1412,
+      "fallback": false
+    },
+    "swap": {
+      "alpha_s1": 0.5,
+      "kappa": 0.0,
+      "tune_n": 8,
+      "tune_gain": 0.0091,
+      "fallback": false
+    },
+    "transform": {
+      "alpha_s1": 0.3,
+      "kappa": 0.0,
+      "tune_n": 1,
+      "tune_gain": 0.0,
+      "fallback": true
+    }
+  },
+  "ifelse_oracle_cat_on_v34": {
+    "Complement": {
+      "alpha_s1": 0.15,
+      "kappa": 0.0,
+      "tune_n": 1,
+      "tune_gain": 0.0,
+      "fallback": true
+    },
+    "Composition": {
+      "alpha_s1": 0.5,
+      "kappa": 0.0,
+      "tune_n": 23,
+      "tune_gain": 0.0036,
+      "fallback": false
+    },
+    "Context Fit": {
+      "alpha_s1": 0.15,
+      "kappa": 0.0,
+      "tune_n": 49,
+      "tune_gain": 0.0034,
+      "fallback": false
+    },
+    "Explore": {
+      "alpha_s1": 0.15,
+      "kappa": 0.0,
+      "tune_n": 0,
+      "tune_gain": 0.0,
+      "fallback": true
+    },
+    "Negation": {
+      "alpha_s1": 0.85,
+      "kappa": 0.0,
+      "tune_n": 6,
+      "tune_gain": 0.0139,
+      "fallback": false
+    },
+    "Swap": {
+      "alpha_s1": 0.7,
+      "kappa": 1.0,
+      "tune_n": 43,
+      "tune_gain": 0.0192,
+      "fallback": false
+    }
+  },
+  "ifelse_3way_v42_qtype": {
+    "add": {
+      "w_v34": 0.75,
+      "w_v42": 0.25,
+      "w_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 11,
+      "tune_gain": 0.004,
+      "fallback": false
+    },
+    "complement": {
+      "w_v34": 0.0,
+      "w_v42": 0.5,
+      "w_s1": 0.5,
+      "kappa": 0.0,
+      "tune_n": 5,
+      "tune_gain": 0.0125,
+      "fallback": false
+    },
+    "context_transfer": {
+      "w_v34": 0.75,
+      "w_v42": 0.25,
+      "w_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 8,
+      "tune_gain": 0.0008,
+      "fallback": false
+    },
+    "edit": {
+      "w_v34": 0.75,
+      "w_v42": 0.25,
+      "w_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 64,
+      "tune_gain": 0.0005,
+      "fallback": false
+    },
+    "multi_image": {
+      "w_v34": 0.0,
+      "w_v42": 0.5,
+      "w_s1": 0.5,
+      "kappa": 0.0,
+      "tune_n": 23,
+      "tune_gain": 0.0041,
+      "fallback": false
+    },
+    "remove": {
+      "w_v34": 0.0,
+      "w_v42": 0.0,
+      "w_s1": 1.0,
+      "kappa": 0.0,
+      "tune_n": 2,
+      "tune_gain": 0.1273,
+      "fallback": false
+    },
+    "swap": {
+      "w_v34": 1.0,
+      "w_v42": 0.0,
+      "w_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 8,
+      "tune_gain": 0.0,
+      "fallback": false
+    },
+    "transform": {
+      "w_v34": 0.75,
+      "w_v42": 0.25,
+      "w_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 1,
+      "tune_gain": 0.0,
+      "fallback": true
+    }
+  },
+  "ifelse_3way_oracle_cat": {
+    "Complement": {
+      "w_v34": 0.75,
+      "w_v42": 0.25,
+      "w_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 1,
+      "tune_gain": 0.0,
+      "fallback": true
+    },
+    "Composition": {
+      "w_v34": 0.0,
+      "w_v42": 0.5,
+      "w_s1": 0.5,
+      "kappa": 0.0,
+      "tune_n": 23,
+      "tune_gain": 0.0041,
+      "fallback": false
+    },
+    "Context Fit": {
+      "w_v34": 0.75,
+      "w_v42": 0.25,
+      "w_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 49,
+      "tune_gain": 0.003,
+      "fallback": false
+    },
+    "Explore": {
+      "w_v34": 0.75,
+      "w_v42": 0.25,
+      "w_s1": 0.0,
+      "kappa": 0.0,
+      "tune_n": 0,
+      "tune_gain": 0.0,
+      "fallback": true
+    },
+    "Negation": {
+      "w_v34": 0.0,
+      "w_v42": 0.0,
+      "w_s1": 1.0,
+      "kappa": 0.0,
+      "tune_n": 6,
+      "tune_gain": 0.0139,
+      "fallback": false
+    },
+    "Swap": {
+      "w_v34": 0.0,
+      "w_v42": 0.25,
+      "w_s1": 0.75,
+      "kappa": 1.0,
+      "tune_n": 43,
+      "tune_gain": 0.0221,
+      "fallback": false
+    }
+  }
+}
